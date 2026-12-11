@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Nutrition &amp; Performance · Performance studio, Birmingham</title>
+<meta name="description" content="Box Nutrition & Performance is a performance studio in Birmingham. We build apps, web apps and tools that turn lab science into better training.">
+<style>
+  :root {
+    --bg: #eeeeec;
+    --ink: #0e0e0e;
+    --mute: #6b6b68;
+    --panel: #dcdcd9;
+    --line: rgba(14, 14, 14, 0.16);
+    --accent: #ff4b2b;
+    --pad: clamp(16px, 3vw, 40px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Inter, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.35;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .meta { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+  .mute { color: var(--mute); }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10; background: var(--bg);
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 14px var(--pad); border-bottom: 1px solid var(--line);
+  }
+  nav .logo { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a { font-size: 13px; font-weight: 500; }
+  nav ul a:hover, nav .right a:hover { text-decoration: underline; }
+  nav .right { justify-self: end; display: flex; gap: 18px; align-items: center; }
+
+  /* Hero */
+  .hero { padding: clamp(28px, 6vw, 72px) var(--pad) 0; }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .wordmark {
+    font-weight: 700; letter-spacing: -0.075em; line-height: 0.8;
+    font-size: clamp(120px, 30vw, 440px); margin-left: -0.04em;
+  }
+  .wordmark sup { font-size: 0.16em; letter-spacing: 0; vertical-align: top; position: relative; top: 0.25em; margin-left: 0.06em; font-weight: 500; }
+  .hero-side { text-align: right; padding-top: 1.2vw; }
+  .hero-side p { font-size: clamp(14px, 1.3vw, 17px); font-weight: 500; max-width: 15em; margin-left: auto; }
+  .hero-side .meta { margin-top: 14px; }
+  .hero-sub {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    border-top: 1px solid var(--ink); margin-top: clamp(18px, 3vw, 32px); padding-top: 10px;
+  }
+
+  /* Arch strip */
+  .strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: clamp(20px, 3vw, 36px) var(--pad);
+    scrollbar-width: none; scroll-snap-type: x proximity;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip a {
+    flex: 0 0 clamp(110px, 12.4vw, 190px); aspect-ratio: 3 / 4.2;
+    border-radius: 999px 999px 18px 18px; overflow: hidden; background: var(--panel);
+    scroll-snap-align: start; transition: transform 0.25s ease;
+  }
+  .strip a:hover { transform: translateY(-6px); }
+  .strip img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  /* Statement */
+  .statement { padding: clamp(40px, 8vw, 110px) var(--pad); text-align: center; }
+  .statement p {
+    font-size: clamp(22px, 3.2vw, 40px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.12;
+    max-width: 20em; margin: 0 auto; text-wrap: balance;
+  }
+  .pillars { display: flex; justify-content: center; gap: clamp(18px, 4vw, 48px); margin-top: 28px; flex-wrap: wrap; }
+  .pillars span { font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .pillars i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); display: inline-block; }
+
+  /* Section head */
+  .head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+    padding: 0 var(--pad); margin-bottom: 18px;
+  }
+  h2 { font-size: clamp(34px, 5vw, 68px); font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters button {
+    font: inherit; font-size: 13px; font-weight: 500; color: var(--mute);
+    background: none; border: 0; padding: 6px 4px; cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Work grid */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0 var(--pad); }
+  .card { display: block; }
+  .card[hidden] { display: none; }
+  .shot {
+    position: relative; background: var(--panel); border-radius: 14px; overflow: hidden;
+    aspect-ratio: 4 / 3.3; display: flex; justify-content: center; align-items: flex-end;
+  }
+  .shot img {
+    width: 42%; border-radius: 22px 22px 0 0; box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+    transform: translateY(10%); transition: transform 0.35s ease;
+  }
+  .card:hover .shot img { transform: translateY(2%); }
+  .shot .no { position: absolute; top: 12px; left: 14px; }
+  .shot .go {
+    position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--bg); display: grid; place-items: center; font-size: 15px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .card:hover .go { background: var(--ink); color: var(--bg); }
+  .info { display: flex; justify-content: space-between; gap: 16px; padding: 12px 2px 28px; }
+  .info h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+  .info p { font-size: 14px; color: var(--mute); margin-top: 2px; max-width: 28em; }
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+  .tags span { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+  .info .yr { white-space: nowrap; }
+
+  /* Lab */
+  .lab {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad);
+    padding: clamp(60px, 9vw, 130px) var(--pad) clamp(30px, 5vw, 60px);
+    border-top: 1px solid var(--line); margin-top: clamp(30px, 5vw, 60px);
+  }
+  .lab h2 { font-size: clamp(44px, 7vw, 104px); }
+  .lab .copy p { font-size: clamp(16px, 1.5vw, 19px); font-weight: 500; max-width: 26em; }
+  .lab .copy p + p { margin-top: 14px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); margin: 0 var(--pad); }
+  .nums div { padding: 14px 0 0; }
+  .nums b { display: block; font-size: clamp(44px, 7vw, 100px); font-weight: 600; letter-spacing: -0.06em; line-height: 1; margin-top: 8px; }
+
+  /* Index */
+  .index { padding: clamp(60px, 9vw, 120px) var(--pad) 0; }
+  .index table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  .index td { border-top: 1px solid var(--line); padding: 14px 0; vertical-align: top; font-size: 15px; }
+  .index tr:last-child td { border-bottom: 1px solid var(--line); }
+  .index td:first-child { width: 8%; }
+  .index td:nth-child(2) { width: 22%; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -0.03em; }
+  .index td:nth-child(3) { color: var(--mute); width: 36%; }
+  .index td:last-child a { text-decoration: underline; text-underline-offset: 3px; margin-right: 14px; display: inline-block; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); padding: clamp(80px, 12vw, 170px) var(--pad) clamp(40px, 6vw, 80px); }
+  .contact .big a {
+    display: block; font-size: clamp(40px, 6.6vw, 96px); font-weight: 600; letter-spacing: -0.05em;
+    line-height: 0.92; text-transform: uppercase;
+  }
+  .contact .big a:hover { color: var(--accent); }
+  .contact .big .ar { font-size: 0.42em; vertical-align: top; margin-left: 0.15em; letter-spacing: 0; }
+  footer {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 14px var(--pad) 22px; border-top: 1px solid var(--line);
+  }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 760px) {
+    nav { grid-template-columns: 1fr auto; }
+    nav ul { display: none; }
+    .hero-top { flex-direction: column; }
+    .hero-side { text-align: left; padding-top: 0; }
+    .hero-side p { margin-left: 0; }
+    .grid { grid-template-columns: 1fr; }
+    .shot img { width: 52%; }
+    .lab, .contact { grid-template-columns: 1fr; }
+    .index td:nth-child(3) { display: none; }
+    .index td:first-child { width: 14%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="logo" href="./">Box®</a>
+  <ul>
+    <li><a href="#work">Tools</a></li>
+    <li><a href="#lab">Lab</a></li>
+    <li><a href="#index">Index</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="right">
+    <span class="meta mute">Birmingham <span id="clock">--:--</span></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-top">
+    <h1 class="wordmark">Box<sup>®</sup></h1>
+    <div class="hero-side">
+      <p>Nutrition &amp; Performance. A performance studio based in Birmingham.</p>
+      <div class="meta mute">( Apps · Web apps · Tools )</div>
+    </div>
+  </div>
+  <div class="hero-sub">
+    <span class="meta">Built from 1,000+ lab tests</span>
+    <span class="meta">( 07 tools )</span>
+    <span class="meta">Est. in the lab</span>
+  </div>
+</header>
+
+<div class="strip" aria-label="Our tools">
+  <a href="https://www.aiathlete.co.uk/" aria-label="AI Athlete"><img src="img/ai-athlete.jpg" alt=""></a>
+  <a href="https://jackbraniff86-design.github.io/no-rep/" aria-label="No Rep"><img src="img/no-rep.jpg" alt=""></a>
+  <a href="https://roxfuel.co.uk/" aria-label="Rox Fuel"><img src="img/rox-fuel.jpg" alt=""></a>
+  <a href="field-test/" aria-label="Field Test"><img src="img/field-test.jpg" alt=""></a>
+  <a href="https://dogjoggers.co.uk/start/" aria-label="DogJoggers"><img src="img/dogjoggers.jpg" alt=""></a>
+  <a href="fuel-pace/" aria-label="Fuel and Pace"><img src="img/fuel-pace.jpg" alt=""></a>
+  <a href="https://themorningflight.co.uk/" aria-label="Morning Flight"><img src="img/morning-flight.jpg" alt=""></a>
+</div>
+
+<section class="statement">
+  <p>We're Box® — a performance studio building apps, web apps and tools that turn lab science into better training.</p>
+  <div class="pillars" aria-label="Pillars">
+    <span><i></i>Train</span>
+    <span><i></i>Fuel</span>
+    <span><i></i>Recover</span>
+    <span><i></i>Test</span>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="head">
+    <h2 id="work-h">Latest<br>Tools.</h2>
+    <div>
+      <div class="filters" role="group" aria-label="Filter tools">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="app" aria-pressed="false">Apps</button>
+        <button type="button" data-f="web" aria-pressed="false">Web apps</button>
+        <button type="button" data-f="tool" aria-pressed="false">Tools</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <a class="card" data-type="app web" href="https://www.aiathlete.co.uk/">
+      <div class="shot"><span class="meta no">( 001 )</span><span class="go" aria-hidden="true">↗</span><img src="img/ai-athlete.jpg" alt="AI Athlete on a phone" loading="lazy"></div>
+      <div class="info">
+        <div>
+          <h3>AI Athlete</h3>
+          <p>Reads every run, tells you how it went and plans your week to race day.</p>
+          <div class="tags"><span>Train</span><span>iPhone</span><span>Web app</span></div>
+        </div>
+        <span class="meta mute yr">Running</span>
+      </div>
+    </a>
+
+    <a class="card" data-type="web" href="https://jackbraniff86-design.github.io/no-rep/">
+      <div class="shot"><span class="meta no">( 002 )</span><span class="go" aria-hidden="true">↗</span><img src="img/no-rep.jpg" alt="No Rep on a phone" loading="lazy"></div>
+      <div class="info">
+        <div>
+          <h3>No Rep</h3>
+          <p>Film a HYROX station set and get the one fix that matters.</p>
+          <div class="tags"><span>Train</span><span>Web app</span><span>AI video</span></div>
+        </div>
+        <span class="meta mute yr">HYROX</span>
+      </div>
+    </a>
+
+    <a class="card" data-type="web" href="https://roxfuel.co.uk/">
+      <div class="shot"><span class="meta no">( 003 )</span><span class="go" aria-hidden="true">↗</span><img src="img/rox-fuel.jpg" alt="Rox Fuel on a phone" loading="lazy"></div>
+      <div class="info">
+        <div>
+          <h3>Rox Fuel</h3>
+          <p>What to eat each day, and what to take in the race. Log by voice or photo.</p>
+          <div class="tags"><span>Fuel</span><span>Web app</span></div>
+        </div>
+        <span class="meta mute yr">HYROX</span>
+      </div>
+    </a>
+
+    <a class="card" data-type="app" href="https://dogjoggers.co.uk/start/">
+      <div class="shot"><span class="meta no">( 004 )</span><span class="go" aria-hidden="true">↗</span><img src="img/dogjoggers.jpg" alt="DogJoggers on a phone" loading="lazy"></div>
+      <div class="info">
+        <div>
+          <h3>DogJoggers</h3>
+          <p>A running plan for canicross runners. Pick your pulled days and it plans the rest.</p>
+          <div class="tags"><span>Train</span><span>iPhone</span></div>
+        </div>
+        <span class="meta mute yr">Canicross</span>
+      </div>
+    </a>
+
+    <a class="card" data-type="tool" href="field-test/">
+      <div class="shot"><span class="meta no">( 005 )</span><span class="go" aria-hidden="true">→</span><img src="img/field-test.jpg" alt="Field Test on a phone" loading="lazy"></div>
+      <div class="info">
+        <div>
+          <h3>Field Test</h3>
+          <p>One hard run gives you your fitness score, five training paces and race predictions.</p>
+          <div class="tags"><span>Test</span><span>Tool</span></div>
+        </div>
+        <span class="meta mute yr">Running</span>
+      </div>
+    </a>
+
+    <a class="card" data-type="tool" href="fuel-pace/">
+      <div class="shot"><span class="meta no">( 006 )</span><span class="go" aria-hidden="true">→</span><img src="img/fuel-pace.jpg" alt="Fuel and Pace on a phone" loading="lazy"></div>
+      <div class="info">
+        <div>
+          <h3>Fuel &amp; Pace</h3>
+          <p>Carbs per hour, gel times, fluid, sodium and pace for race day.</p>
+          <div class="tags"><span>Fuel</span><span>Tool</span></div>
+        </div>
+        <span class="meta mute yr">Run · HYROX</span>
+      </div>
+    </a>
+
+    <a class="card" data-type="web" href="https://themorningflight.co.uk/">
+      <div class="shot"><span class="meta no">( 007 )</span><span class="go" aria-hidden="true">↗</span><img src="img/morning-flight.jpg" alt="Morning Flight on a phone" loading="lazy"></div>
+      <div class="info">
+        <div>
+          <h3>Morning Flight</h3>
+          <p>Two minutes each morning. Slow your breathing, set one intention.</p>
+          <div class="tags"><span>Recover</span><span>Web app</span></div>
+        </div>
+        <span class="meta mute yr">Mindset</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="lab" id="lab" aria-labelledby="lab-h">
+  <h2 id="lab-h">Data<br>before ego.</h2>
+  <div class="copy">
+    <p>Every tool starts in the lab. Years of VO₂, lactate and metabolic testing taught us what actually moves performance.</p>
+    <p>We build that into apps you use every day, with AI doing the reading so you get one clear answer: what to do next.</p>
+  </div>
+</section>
+<div class="nums">
+  <div><span class="meta mute">Lab tests</span><b>1,000+</b></div>
+  <div><span class="meta mute">Tools</span><b>07</b></div>
+  <div><span class="meta mute">Pillars</span><b>04</b></div>
+</div>
+
+<section class="index" id="index" aria-labelledby="index-h">
+  <h2 id="index-h">Index.</h2>
+  <table>
+    <tr><td class="meta mute">( 01 )</td><td>Train</td><td>Plans, technique and analysis.</td><td><a href="https://www.aiathlete.co.uk/">AI Athlete</a><a href="https://jackbraniff86-design.github.io/no-rep/">No Rep</a><a href="https://dogjoggers.co.uk/start/">DogJoggers</a></td></tr>
+    <tr><td class="meta mute">( 02 )</td><td>Fuel</td><td>Eating for training and racing.</td><td><a href="https://roxfuel.co.uk/">Rox Fuel</a><a href="fuel-pace/">Fuel &amp; Pace</a></td></tr>
+    <tr><td class="meta mute">( 03 )</td><td>Recover</td><td>Readiness and mindset.</td><td><a href="https://themorningflight.co.uk/">Morning Flight</a></td></tr>
+    <tr><td class="meta mute">( 04 )</td><td>Test</td><td>Know your numbers.</td><td><a href="field-test/">Field Test</a></td></tr>
+  </table>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div>
+    <span class="meta mute" id="contact-h">( Get in touch )</span>
+  </div>
+  <div class="big">
+    <a href="mailto:info@boxnutrition.co.uk">Email<span class="ar">↗</span></a>
+    <a href="https://www.aiathlete.co.uk/">Get the app<span class="ar">↗</span></a>
+  </div>
+</section>
+
+<footer>
+  <span class="meta">© 2026 Box Nutrition &amp; Performance</span>
+  <span class="meta mute">Birmingham, UK</span>
+  <a class="meta" href="#">Back to top ↑</a>
+</footer>
+
+<script>
+(function () {
+  // Live Birmingham time in the nav.
+  var el = document.getElementById('clock');
+  function tick() {
+    el.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
+  }
+  tick(); setInterval(tick, 15000);
+
+  // Filters.
+  var btns = document.querySelectorAll('[data-f]');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelectorAll('.card').forEach(function (c) {
+        c.hidden = f !== 'all' && c.getAttribute('data-type').split(' ').indexOf(f) === -1;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

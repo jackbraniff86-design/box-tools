@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel &amp; Pace · Box Nutrition &amp; Performance</title>
+<meta name="description" content="Your race-day plan: carbs per hour, when to take each gel, fluid, sodium and your pace. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 006 ) Fuel &amp; Pace</span></a>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-unit="km" aria-pressed="true">km</button>
+      <button type="button" data-unit="mi" aria-pressed="false">miles</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">Fuel &amp; Pace · Race day</div>
+    <h1>Race day, <em>planned.</em></h1>
+    <p class="lede">Tell it your race and your target time. You get carbs per hour, when to take each gel, fluid, sodium and the pace to hold.</p>
+  </header>
+
+  <section class="card soft" aria-labelledby="race-h">
+    <h2 id="race-h">Your race</h2>
+    <div class="choices" role="group" aria-label="Race">
+      <button type="button" data-event="5k" aria-pressed="false">5K</button>
+      <button type="button" data-event="10k" aria-pressed="false">10K</button>
+      <button type="button" data-event="half" aria-pressed="false">Half marathon</button>
+      <button type="button" data-event="marathon" aria-pressed="true">Marathon</button>
+      <button type="button" data-event="hyrox" aria-pressed="false">HYROX</button>
+    </div>
+
+    <div class="field">
+      <span class="label">Target finish time</span>
+      <div class="row">
+        <input class="small" type="number" inputmode="numeric" min="0" max="9" id="f-h" placeholder="h" aria-label="Hours">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="f-m" placeholder="mm" aria-label="Minutes">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="f-s" placeholder="ss" aria-label="Seconds">
+      </div>
+      <p class="hint">Not sure? <a href="../field-test/">Do the field test</a> and it predicts this for you.</p>
+    </div>
+
+    <div class="field" id="hyrox-run" hidden>
+      <span class="label">Planned pace for each 1 km run</span>
+      <div class="row">
+        <input class="small" type="number" inputmode="numeric" min="2" max="12" id="r-m" placeholder="m" aria-label="Minutes per km">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="r-s" placeholder="ss" aria-label="Seconds per km">
+        <span class="unit">per km</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="kg">Body weight</label>
+      <div class="row">
+        <input type="number" inputmode="decimal" min="35" max="160" step="0.1" id="kg" placeholder="70">
+        <span class="unit">kg</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="gut">Most carbs you've taken per hour in training</label>
+      <select id="gut">
+        <option value="0">I haven't fuelled in training yet</option>
+        <option value="20">About 20 g (one small gel)</option>
+        <option value="30">About 30 g</option>
+        <option value="40" selected>About 40 g</option>
+        <option value="50">About 50 g (two gels)</option>
+        <option value="60">About 60 g</option>
+        <option value="75">About 75 g (three gels)</option>
+        <option value="90">90 g or more</option>
+      </select>
+      <p class="hint">Your gut can be trained like a muscle. This plan never asks for more than about 10 g per hour above what you've done.</p>
+    </div>
+
+    <div class="field">
+      <span class="label">Expected weather</span>
+      <div class="choices" role="group" aria-label="Weather">
+        <button type="button" data-heat="cool" aria-pressed="true">Cool, under 12°C</button>
+        <button type="button" data-heat="mild" aria-pressed="false">Mild, 12–18°C</button>
+        <button type="button" data-heat="warm" aria-pressed="false">Warm, 18–24°C</button>
+        <button type="button" data-heat="hot" aria-pressed="false">Hot, over 24°C</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">Salty sweater?</span>
+      <div class="choices" role="group" aria-label="Salty sweater">
+        <button type="button" data-salty="no" aria-pressed="true">No / not sure</button>
+        <button type="button" data-salty="yes" aria-pressed="false">Yes: white marks on kit, stinging eyes</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="gel">Carbs in one of your gels</label>
+      <div class="row">
+        <input type="number" inputmode="numeric" min="10" max="60" id="gel" value="25">
+        <span class="unit">g</span>
+      </div>
+      <p class="hint">Check the label. Most gels are 20 to 30 g, and some are 40 g.</p>
+    </div>
+
+    <button class="btn" type="button" id="go">Build my plan <span aria-hidden="true">→</span></button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="sum-h">
+      <div class="kicker" id="sum-h">During the race</div>
+      <div class="big" id="carb-big">60<small>g carbs per hour</small></div>
+      <p style="margin-top:12px" id="carb-why"></p>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+    </section>
+
+    <section class="card soft" id="gel-card" aria-labelledby="gel-h">
+      <h2 id="gel-h">When to take each <em>gel</em></h2>
+      <table>
+        <thead><tr><th>Gel</th><th>Time</th><th id="gel-where-h">Around</th></tr></thead>
+        <tbody id="gels"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">Take each one with a few sips of water. Carry one spare, and something savoury in case sweet things stop working.</p>
+    </section>
+
+    <section class="card soft" aria-labelledby="before-h">
+      <h2 id="before-h">Before the <em>race</em></h2>
+      <table><tbody id="before"></tbody></table>
+    </section>
+
+    <section class="card soft" aria-labelledby="pace-h">
+      <h2 id="pace-h">Your <em>pace</em></h2>
+      <div id="pace-run">
+        <div class="big" id="pace-big">0:00<small>per km</small></div>
+        <table>
+          <thead><tr><th>At</th><th>On the clock</th></tr></thead>
+          <tbody id="splits"></tbody>
+        </table>
+        <div class="flag">Start slower than feels right. Run the first 10% a few seconds per <span class="u-label">km</span> easier than target. Going out too fast costs far more late than it gains early.</div>
+      </div>
+      <div id="pace-hyrox" hidden>
+        <div class="stats" id="hx-stats"></div>
+        <div class="flag">Hold your planned pace on Run 1 even when you feel fresh. The stations come out of the same legs.</div>
+      </div>
+      <div id="heat-flag"></div>
+    </section>
+
+    <section class="card soft" aria-labelledby="est-h">
+      <h2 id="est-h">What's an <em>estimate</em></h2>
+      <table>
+        <thead><tr><th>Number</th><th>Used</th><th>How to get your own</th></tr></thead>
+        <tbody id="estimates"></tbody>
+      </table>
+    </section>
+
+    <section class="card cta" id="cta-run" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Get to the start line <em>ready.</em></h2>
+        <p>AI Athlete plans your week to race day and builds your long runs so you can practise this fuelling.</p>
+      </div>
+      <a class="btn" href="https://www.aiathlete.co.uk/">Get the web app <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="card cta" id="cta-hyrox" hidden aria-labelledby="cta-hx-h">
+      <div>
+        <h2 id="cta-hx-h">Fuel every training <em>day.</em></h2>
+        <p>Rox Fuel plans what to eat around HYROX training. Log by voice or photo.</p>
+      </div>
+      <a class="btn" href="https://roxfuel.co.uk/">Open Rox Fuel <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="card soft">
+      <p><strong>Nothing new on race day.</strong> Rehearse every product, amount and pace in your long sessions first.</p>
+      <p>If you feel worse the more you drink (nausea, headache, confusion, puffy hands), stop drinking plain water, take some salt and tell a medic. That can be low blood sodium, and it is dangerous.</p>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">Where the numbers come from</h3>
+    <ul>
+      <li>Carbs by race length, carbs before the race and carb loading: Thomas, Erdman, Burke. <a href="https://pubmed.ncbi.nlm.nih.gov/26891166/">Nutrition and Athletic Performance</a>, ACSM / Academy of Nutrition and Dietetics / Dietitians of Canada joint position, 2016.</li>
+      <li>Glucose plus fructose above 60 g per hour: Jeukendrup. <a href="https://www.tandfonline.com/doi/full/10.1080/17461390801918971">Carbohydrate feeding during exercise</a>, Eur J Sport Sci, 2008.</li>
+      <li>Training the gut: Jeukendrup. <a href="https://link.springer.com/article/10.1007/s40279-014-0148-z">A Step Towards Personalized Sports Nutrition</a>, Sports Med, 2014.</li>
+      <li>Drink to thirst: Hew-Butler et al. Third International Exercise-Associated Hyponatremia Consensus Statement, Clin J Sport Med, 2015.</li>
+      <li>Sweat rate and sweat sodium ranges: Baker. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5371639/">Sweating Rate and Sweat Sodium Concentration in Athletes</a>, Sports Med, 2017.</li>
+      <li>Heat and marathon pace: Ely et al. <a href="https://pubmed.ncbi.nlm.nih.gov/17473775/">Impact of weather on marathon-running performance</a>, Med Sci Sports Exerc, 2007.</li>
+      <li>Caffeine: Guest et al. <a href="https://pubmed.ncbi.nlm.nih.gov/33388079/">ISSN position stand: caffeine and exercise performance</a>, J Int Soc Sports Nutr, 2021.</li>
+    </ul>
+    <p style="margin-top:10px">Anything marked convention is Box's working setting where research gives no single number. This is general guidance for healthy athletes, not medical advice.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="fuel.js"></script>
+<script>
+(function () {
+  'use strict';
+  var B = window.BoxFuel;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { event: 'marathon', heat: 'cool', salty: false };
+  var unit = localStorage.getItem('box-units') === 'mi' ? 'mi' : 'km';
+  var last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function press(attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+    });
+  }
+  function bind(attr, fn) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.addEventListener('click', function () { var v = b.getAttribute(attr); press(attr, v); fn(v); });
+    });
+  }
+
+  bind('data-event', function (v) { state.event = v; $('hyrox-run').hidden = v !== 'hyrox'; });
+  bind('data-heat', function (v) { state.heat = v; });
+  bind('data-salty', function (v) { state.salty = v === 'yes'; });
+  bind('data-unit', function (v) { unit = v; localStorage.setItem('box-units', v); if (last) render(last); });
+  press('data-unit', unit);
+
+  // Prefill from the field test: ?race=marathon&t=11440
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var race = q.get('race'), t = parseInt(q.get('t'), 10);
+    if (race && B.EVENTS[race]) { state.event = race; press('data-event', race); $('hyrox-run').hidden = race !== 'hyrox'; }
+    if (t > 0) {
+      $('f-h').value = Math.floor(t / 3600) || '';
+      $('f-m').value = Math.floor((t % 3600) / 60);
+      $('f-s').value = t % 60;
+    }
+  })();
+
+  function readInput() {
+    var ev = B.EVENTS[state.event];
+    var sec = num('f-h') * 3600 + num('f-m') * 60 + num('f-s');
+    if (!sec) return { error: 'Enter your target finish time.' };
+    var kg = num('kg');
+    if (!kg) return { error: 'Enter your body weight. The before-race amounts depend on it.' };
+    if (kg < 35 || kg > 160) return { error: 'Body weight should be between 35 and 160 kg.' };
+    var gel = num('gel');
+    if (gel < 10 || gel > 60) return { error: 'Gel carbs should be between 10 and 60 g.' };
+    var r = { ev: ev, key: state.event, sec: sec, kg: kg, gel: gel, gut: parseInt($('gut').value, 10), heat: state.heat, salty: state.salty };
+    if (ev.hyrox) {
+      var run = num('r-m') * 60 + num('r-s');
+      if (!run) return { error: 'Enter your planned pace for each 1 km run.' };
+      r.run = run;
+      if (run * 8 >= sec) return { error: 'Eight runs at that pace take longer than your finish time. Check both.' };
+    } else {
+      var kmh = ev.metres / sec * 3.6;
+      if (kmh > 25 || kmh < 4) return { error: 'That finish time looks wrong for the distance. Check the hours and minutes.' };
+    }
+    return r;
+  }
+
+  function cell(html, cls) { return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</td>'; }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function dist(m) {
+    var v = unit === 'mi' ? m / B.MILE : m / 1000;
+    return (Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v.toFixed(1)) + ' ' + unit;
+  }
+
+  function render(r) {
+    var hours = r.sec / 3600;
+    var c = B.carbTarget(hours, r.gut);
+    var na = B.sodium(r.heat, r.salty);
+    var per = unit === 'mi' ? 'mile' : 'km';
+    document.querySelectorAll('.u-label').forEach(function (el) { el.textContent = per; });
+
+    // Headline
+    var big = $('carb-big');
+    if (c.target === 0) big.innerHTML = '0<small>g carbs needed during</small>';
+    else big.innerHTML = c.target + '<small>g carbs per hour</small>';
+    $('carb-why').textContent = c.band.text + (c.target > 0 && c.band.band !== 'mouth' ? ' Your target is set by the race length and what your gut has handled.' : '');
+
+    var gels = B.gelSchedule(hours, c.target, r.gel);
+    var s = stat('Race time', B.fmtTime(r.sec));
+    if (gels.length) s += stat('Gels', gels.length, 'about one every ' + Math.round(60 * r.gel / c.target) + ' min');
+    if (hours >= 1) {
+      s += stat('Fluid', 'To thirst', 'roughly 400–800 ml per hour <span class="tag">CONVENTION</span>');
+      s += stat('Sodium', na.perHour + ' mg', 'per hour <span class="tag">ESTIMATE</span>');
+    } else {
+      s += stat('Fluid', 'Sips', 'only if you want them');
+    }
+    $('stats').innerHTML = s;
+    $('flags').innerHTML = c.flags.map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    // Gels
+    $('gel-card').hidden = !gels.length;
+    $('gel-where-h').textContent = r.ev.hyrox ? '' : 'Around';
+    $('gels').innerHTML = gels.map(function (t, i) {
+      var where = r.ev.hyrox ? '' : dist(r.ev.metres * t * 60 / r.sec);
+      return '<tr>' + cell('<strong>' + (i + 1) + '</strong>') + cell(t + ' min', 'n') + cell(where) + '</tr>';
+    }).join('');
+
+    // Before
+    var pre = B.preRace(r.kg), load = B.carbLoad(r.kg, hours), caf = B.caffeine(r.kg);
+    var rows = '';
+    if (load) rows += '<tr>' + cell('<strong>Carb load</strong><span class="s">The 36 to 48 hours before</span>') + cell(load.lo + '–' + load.hi + ' g a day', 'n') + '</tr>';
+    rows += '<tr>' + cell('<strong>Pre-race meal</strong><span class="s">1 to 4 hours before. Less the closer you eat to the start.</span>') + cell(pre.lo + '–' + pre.hi + ' g carbs', 'n') + '</tr>';
+    rows += '<tr>' + cell('<strong>Caffeine</strong> <span class="tag">OPTIONAL</span><span class="s">About 60 min before. Only if you have tried it in training. Start at the low end.</span>') + cell(caf.lo + '–' + caf.hi + ' mg', 'n') + '</tr>';
+    $('before').innerHTML = rows;
+
+    // Pace
+    $('pace-run').hidden = !!r.ev.hyrox;
+    $('pace-hyrox').hidden = !r.ev.hyrox;
+    $('cta-run').hidden = !!r.ev.hyrox;
+    $('cta-hyrox').hidden = !r.ev.hyrox;
+    if (r.ev.hyrox) {
+      var hx = B.hyrox(r.sec, r.run);
+      $('hx-stats').innerHTML =
+        stat('Each 1 km run', B.fmtTime(r.run)) +
+        stat('8 runs in total', B.fmtTime(hx.runs)) +
+        stat('Stations + Roxzone', B.fmtTime(hx.rest), 'what is left of your finish time');
+    } else {
+      var unitM = unit === 'mi' ? B.MILE : 1000;
+      $('pace-big').innerHTML = B.fmtTime(r.sec / (r.ev.metres / unitM)) + '<small>per ' + per + '</small>';
+      var step = r.ev.metres <= 10000 ? unitM : unitM * 5;
+      $('splits').innerHTML = B.splits(r.ev.metres, r.sec, step).map(function (x) {
+        var at = x.metres === r.ev.metres ? 'Finish' : dist(x.metres);
+        return '<tr>' + cell('<strong>' + at + '</strong>') + cell(B.fmtTime(x.seconds), 'n') + '</tr>';
+      }).join('');
+    }
+    var hf = '';
+    if (r.heat === 'warm' || r.heat === 'hot') {
+      hf = '<div class="flag">Heat slows everyone. In marathon results, 3-hour finishers ran about 10% slower in warm conditions than in cool ones, and elites about 2% (Ely 2007). Slower runners lose more. Run by effort and heart rate, not this pace, and think about a slower target.</div>';
+    }
+    $('heat-flag').innerHTML = hf;
+
+    // Estimates
+    var est = '';
+    if (hours >= 1) {
+      est += '<tr>' + cell('<strong>Sweat rate</strong>') + cell(na.rate.toFixed(2) + ' L/h', 'n') + cell('<span class="s">Weigh yourself without clothes before and after a 60-minute run at race effort. Litres per hour = kg lost + litres drunk.</span>') + '</tr>';
+      est += '<tr>' + cell('<strong>Sweat sodium</strong>') + cell(na.mmol + ' mmol/L', 'n') + cell('<span class="s">A sweat patch test. Athletes range from about 10 to 90.</span>') + '</tr>';
+      est += '<tr>' + cell('<strong>Sodium replaced</strong>') + cell(Math.round(na.replace * 100) + '%', 'n') + cell('<span class="s">You lose about ' + Math.round(na.lossMg) + ' mg an hour (' + na.rate.toFixed(2) + ' × ' + na.mmol + ' × 23). This plan replaces part of it, which is normal.</span>') + '</tr>';
+    }
+    est += '<tr>' + cell('<strong>Gut tolerance</strong>') + cell(r.gut ? r.gut + ' g/h' : 'Not tried', 'n') + cell('<span class="s">Practise in long sessions. Add about 10 g per hour every 1 to 2 weeks.</span>') + '</tr>';
+    $('estimates').innerHTML = est;
+
+    $('results').hidden = false;
+  }
+
+  $('go').addEventListener('click', function () {
+    var r = readInput();
+    var err = $('err');
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true;
+    last = r;
+    render(r);
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

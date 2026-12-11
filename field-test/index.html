@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Test · Box Nutrition &amp; Performance</title>
+<meta name="description" content="One hard run gives you your running fitness score, your training paces and your race predictions. A field test from Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 005 ) Field Test</span></a>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-unit="km" aria-pressed="true">km</button>
+      <button type="button" data-unit="mi" aria-pressed="false">miles</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">Field test · Running</div>
+    <h1>One hard run. Your <em>numbers.</em></h1>
+    <p class="lede">Run one test, enter your time, and get your running fitness score, the five paces to train at and what you could race today.</p>
+  </header>
+
+  <section class="card soft" aria-labelledby="test-h">
+    <h2 id="test-h">Which test did you do?</h2>
+    <div class="choices" role="group" aria-label="Test type">
+      <button type="button" data-test="5k" aria-pressed="true">5K time trial</button>
+      <button type="button" data-test="12min" aria-pressed="false">12-minute test</button>
+      <button type="button" data-test="race" aria-pressed="false">A recent race</button>
+    </div>
+
+    <div id="in-5k">
+      <div class="field">
+        <span class="label">Your 5K time</span>
+        <div class="row">
+          <input class="small" type="number" inputmode="numeric" min="0" max="99" id="t5-m" placeholder="mm" aria-label="Minutes">
+          <span class="sep">:</span>
+          <input class="small" type="number" inputmode="numeric" min="0" max="59" id="t5-s" placeholder="ss" aria-label="Seconds">
+        </div>
+        <p class="hint">Flat route or track, after a 10 to 15 minute warm-up. Run it as fast as you can hold for the whole 5K.</p>
+      </div>
+    </div>
+
+    <div id="in-12min" hidden>
+      <div class="field">
+        <label for="d12">Distance covered in 12 minutes</label>
+        <div class="row">
+          <input type="number" inputmode="numeric" min="500" max="6000" id="d12" placeholder="3000">
+          <span class="unit">metres</span>
+        </div>
+        <p class="hint">Track is easiest: count laps (one lap = 400 m) and add the part lap. A GPS watch works on a flat route. Even, hard effort for the full 12 minutes.</p>
+      </div>
+    </div>
+
+    <div id="in-race" hidden>
+      <div class="field">
+        <label for="race-d">Race distance</label>
+        <select id="race-d">
+          <option value="1609.344">1 mile</option>
+          <option value="5000" selected>5K</option>
+          <option value="10000">10K</option>
+          <option value="16093.44">10 miles</option>
+          <option value="21097.5">Half marathon</option>
+          <option value="42195">Marathon</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="label">Your finish time</span>
+        <div class="row">
+          <input class="small" type="number" inputmode="numeric" min="0" max="9" id="tr-h" placeholder="h" aria-label="Hours">
+          <span class="sep">:</span>
+          <input class="small" type="number" inputmode="numeric" min="0" max="59" id="tr-m" placeholder="mm" aria-label="Minutes">
+          <span class="sep">:</span>
+          <input class="small" type="number" inputmode="numeric" min="0" max="59" id="tr-s" placeholder="ss" aria-label="Seconds">
+        </div>
+        <p class="hint">Use a race from the last 6 weeks that you ran flat out on a flat course. A hilly or hot race will underestimate you.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="lthr">Threshold heart rate <span class="tag">OPTIONAL</span></label>
+      <div class="row">
+        <input type="number" inputmode="numeric" min="100" max="220" id="lthr" placeholder="e.g. 168">
+        <span class="unit">bpm</span>
+      </div>
+      <p class="hint">For heart rate zones: run 30 minutes alone, as hard as you can hold, and take your average heart rate for the last 20 minutes. Leave it blank if you haven't done this.</p>
+    </div>
+
+    <button class="btn" type="button" id="go">Show my numbers <span aria-hidden="true">→</span></button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="score-h">
+      <div class="kicker" id="score-h">Your running fitness score (VDOT)</div>
+      <div class="big" id="vdot">00</div>
+      <p style="margin-top:12px">This is an estimate of your running VO₂ max from your time, in ml/kg/min. It includes how efficiently you run, so it can differ from a lab test.</p>
+      <div class="flag" id="range-flag" hidden></div>
+    </section>
+
+    <section class="card soft" aria-labelledby="paces-h">
+      <h2 id="paces-h">Your five training <em>paces</em></h2>
+      <table>
+        <thead><tr><th>Pace</th><th>Per <span class="u-label">km</span></th><th>Use it for</th></tr></thead>
+        <tbody id="paces"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">Most of your week should be Easy. On hills, in heat or when tired, run by effort, not by the watch.</p>
+    </section>
+
+    <section class="card soft" id="hr-card" aria-labelledby="hr-h" hidden>
+      <h2 id="hr-h">Heart rate <em>zones</em></h2>
+      <table>
+        <thead><tr><th>Zone</th><th>Heart rate</th></tr></thead>
+        <tbody id="zones"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">From your threshold heart rate of <strong id="lthr-out"></strong> bpm, using Joe Friel's running zones.</p>
+    </section>
+
+    <section class="card soft" aria-labelledby="pred-h">
+      <h2 id="pred-h">What you could race <em>today</em></h2>
+      <table>
+        <thead><tr><th>Race</th><th>Time</th><th>Pace per <span class="u-label">km</span></th><th></th></tr></thead>
+        <tbody id="preds"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">Predictions assume a flat course, cool weather and training suited to the distance. Longer races need the endurance to back them up, so treat the marathon time as a ceiling.</p>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Train at these paces every <em>week.</em></h2>
+        <p>AI Athlete reads every run, tells you how it went and plans your week to race day.</p>
+      </div>
+      <a class="btn" href="https://www.aiathlete.co.uk/">Get the web app <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="card soft">
+      <p><strong>Retest every 6 to 8 weeks</strong> under the same conditions to see what your training is doing.</p>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">How it works</h3>
+    <p>Your time is turned into a fitness score with the oxygen-cost and endurance equations from Daniels and Gilbert. The paces and race predictions come from the same score. The easy range is Box's setting, close to Daniels' tables.</p>
+    <ul>
+      <li>Daniels J, Gilbert J. <em>Oxygen Power: Performance Tables for Distance Runners</em>, 1979.</li>
+      <li>Daniels J. <em>Daniels' Running Formula</em>, Human Kinetics.</li>
+      <li>Friel J. Lactate threshold heart rate zones for running.</li>
+    </ul>
+    <p style="margin-top:10px">These are estimates for training, not medical advice. If you have a heart condition or any doubt about your health, check with your doctor before a maximal test.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="field.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.BoxField;
+  var $ = function (id) { return document.getElementById(id); };
+  var test = '5k';
+  var unit = localStorage.getItem('box-units') === 'mi' ? 'mi' : 'km';
+  var last = null;
+
+  var PACES = [
+    { key: 'easy', name: 'Easy', colour: '#bdbdb9', use: 'Most of your running. Long runs, recovery. You can talk in full sentences.' },
+    { key: 'marathon', name: 'Marathon', colour: '#8f8f8b', use: 'Steady blocks inside long runs when training for a marathon.' },
+    { key: 'threshold', name: 'Threshold', colour: '#61615e', use: 'Comfortably hard. 20 min tempo, or 5 to 10 min reps with short rests.' },
+    { key: 'interval', name: 'Interval', colour: '#0e0e0e', use: 'Hard. Reps of 3 to 5 min with about equal jog recovery.' },
+    { key: 'repetition', name: 'Repetition', colour: 'var(--accent)', use: 'Fast and relaxed. 200 to 400 m reps with full recovery, for speed and form.' }
+  ];
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+
+  function setPressed(group, attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+    });
+  }
+
+  document.querySelectorAll('[data-test]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      test = b.getAttribute('data-test');
+      setPressed(null, 'data-test', test);
+      ['5k', '12min', 'race'].forEach(function (t) { $('in-' + t).hidden = t !== test; });
+    });
+  });
+
+  document.querySelectorAll('[data-unit]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      unit = b.getAttribute('data-unit');
+      localStorage.setItem('box-units', unit);
+      setPressed(null, 'data-unit', unit);
+      if (last) render(last);
+    });
+  });
+  setPressed(null, 'data-unit', unit);
+
+  function readInput() {
+    var metres, minutes;
+    if (test === '5k') {
+      metres = 5000; minutes = num('t5-m') + num('t5-s') / 60;
+    } else if (test === '12min') {
+      metres = num('d12'); minutes = 12;
+    } else {
+      metres = parseFloat($('race-d').value);
+      minutes = num('tr-h') * 60 + num('tr-m') + num('tr-s') / 60;
+    }
+    if (!metres || !minutes) return { error: test === '12min' ? 'Enter the distance you covered.' : 'Enter your time.' };
+    var speedKmh = metres / minutes * 60 / 1000;
+    if (speedKmh > 26 || speedKmh < 5) return { error: 'That time looks wrong for that distance. Check the minutes and seconds.' };
+    var lthr = num('lthr');
+    if (lthr && (lthr < 100 || lthr > 220)) return { error: 'Threshold heart rate should be between 100 and 220 bpm.' };
+    return { metres: metres, minutes: minutes, lthr: lthr || null };
+  }
+
+  function row(cells) {
+    var tr = document.createElement('tr');
+    cells.forEach(function (c) {
+      var td = document.createElement('td');
+      if (c.cls) td.className = c.cls;
+      if (c.node) td.appendChild(c.node); else td.innerHTML = c.html;
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  function render(r) {
+    var v = F.vdot(r.metres, r.minutes);
+    var p = F.paces(v);
+    var per = unit === 'mi' ? 'mile' : 'km';
+    document.querySelectorAll('.u-label').forEach(function (el) { el.textContent = per; });
+    $('vdot').innerHTML = v.toFixed(1);
+
+    var flag = $('range-flag');
+    if (v < 28 || v > 80) {
+      flag.hidden = false;
+      flag.textContent = v < 28
+        ? 'Your score is below the range the equations were built on, so treat the paces as a rough guide and run easy days by feel.'
+        : 'Your score is above the range most runners reach. Double-check the time and distance.';
+    } else flag.hidden = true;
+
+    var tb = $('paces'); tb.innerHTML = '';
+    PACES.forEach(function (x) {
+      var val = x.key === 'easy'
+        ? F.fmtPace(p.easy.fast, unit) + '–' + F.fmtPace(p.easy.slow, unit)
+        : F.fmtPace(p[x.key], unit);
+      tb.appendChild(row([
+        { html: '<span class="swatch" style="background:' + x.colour + '"></span><strong>' + x.name + '</strong>' },
+        { html: val, cls: 'n' },
+        { html: '<span class="s">' + x.use + '</span>' }
+      ]));
+    });
+
+    var pb = $('preds'); pb.innerHTML = '';
+    F.predictions(v).forEach(function (x) {
+      var secKm = x.seconds / (x.metres / 1000);
+      var link = '';
+      if (x.key !== 'mile') {
+        link = '<a href="../fuel-pace/?race=' + x.key + '&t=' + Math.round(x.seconds) + '">Fuel &amp; pace plan</a>';
+      }
+      pb.appendChild(row([
+        { html: '<strong>' + x.name + '</strong>' },
+        { html: F.fmtTime(x.seconds), cls: 'n' },
+        { html: F.fmtPace(secKm, unit) },
+        { html: '<span class="s">' + link + '</span>' }
+      ]));
+    });
+
+    if (r.lthr) {
+      $('hr-card').hidden = false;
+      $('lthr-out').textContent = r.lthr;
+      var zb = $('zones'); zb.innerHTML = '';
+      F.hrZones(r.lthr).forEach(function (z) {
+        var hr = z.lo == null ? 'Below ' + (z.hi + 1) : z.hi == null ? z.lo + ' and up' : z.lo + '–' + z.hi;
+        zb.appendChild(row([
+          { html: '<strong>Zone ' + z.zone + '</strong> <span class="s">' + z.name + '</span>' },
+          { html: hr + ' bpm', cls: 'n' }
+        ]));
+      });
+    } else $('hr-card').hidden = true;
+
+    $('results').hidden = false;
+  }
+
+  $('go').addEventListener('click', function () {
+    var r = readInput();
+    var err = $('err');
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true;
+    last = r;
+    render(r);
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

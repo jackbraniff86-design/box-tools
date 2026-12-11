@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strength Builder · Box Nutrition &amp; Performance</title>
+<meta name="description" content="A gym programme built for runners. Log every set and it tells you the weight and reps for next time, so you keep getting stronger. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+<style>
+  .ex { border-top: 1px solid var(--ink); padding: 18px 0 6px; }
+  .ex:first-child { border-top: 0; padding-top: 4px; }
+  .ex h3 { margin: 0 0 2px; font-size: 20px; letter-spacing: -0.02em; text-transform: none; }
+  .ex .rx { font-weight: 600; margin: 2px 0 4px; }
+  .ex .target { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+  .ex .target b { font-size: 18px; }
+  .ex .last { font-size: 14px; color: var(--mute); margin: 0 0 8px; }
+  .setrow { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: nowrap; }
+  .setrow .no { width: 18px; font-size: 13px; color: var(--mute); }
+  .setrow input { width: 72px; max-width: 72px; padding: 10px; }
+  .setrow select { width: auto; min-width: 74px; padding: 10px 8px; }
+  .setrow .x { font-size: 13px; color: var(--mute); white-space: nowrap; }
+  .spark { width: 90px; height: 26px; display: block; }
+  .tabs { margin: 0 0 8px; }
+  .done-msg { margin-top: 12px; font-weight: 600; }
+  .linkbtn { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; color: inherit; }
+  .ghost { background: transparent !important; color: var(--ink) !important; border: 1px solid var(--ink) !important; }
+  @media (max-width: 560px) {
+    .setrow input { width: 62px; max-width: 62px; }
+    .setrow select { min-width: 66px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 015 ) Strength Builder</span></a>
+  </div>
+
+  <header>
+    <div class="kicker">Strength builder · For runners</div>
+    <h1>Lift heavy. Run <em>lighter.</em></h1>
+    <p class="lede">A gym programme that fits around your running. Log every set and it tells you the weight and reps for next time, so you keep getting stronger without guessing.</p>
+  </header>
+
+  <section class="card soft" id="setup" aria-labelledby="setup-h">
+    <h2 id="setup-h">Build your <em>programme</em></h2>
+    <div class="field">
+      <span class="label">Where is your running?</span>
+      <div class="choices" role="group" aria-label="Training phase">
+        <button type="button" data-phase="base" aria-pressed="true">Base building</button>
+        <button type="button" data-phase="build" aria-pressed="false">Building to a race</button>
+        <button type="button" data-phase="peak" aria-pressed="false">Last 4–6 weeks</button>
+        <button type="button" data-phase="taper" aria-pressed="false">Race week</button>
+      </div>
+      <p class="hint" id="phase-hint"></p>
+    </div>
+    <div class="field">
+      <span class="label">Gym sessions a week</span>
+      <div class="choices" role="group" aria-label="Sessions a week">
+        <button type="button" data-days="1" aria-pressed="false">1</button>
+        <button type="button" data-days="2" aria-pressed="true">2</button>
+        <button type="button" data-days="3" aria-pressed="false">3</button>
+      </div>
+      <p class="hint">Two is the sweet spot for most runners. One keeps what you've built.</p>
+    </div>
+    <div class="field">
+      <span class="label">Lifting experience</span>
+      <div class="choices" role="group" aria-label="Experience">
+        <button type="button" data-level="new" aria-pressed="false">New to it</button>
+        <button type="button" data-level="some" aria-pressed="true">Lifted before</button>
+        <button type="button" data-level="exp" aria-pressed="false">Confident with heavy lifts</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Kit</span>
+      <div class="choices" role="group" aria-label="Kit">
+        <button type="button" data-equip="gym" aria-pressed="true">Full gym</button>
+        <button type="button" data-equip="db" aria-pressed="false">Dumbbells and a bench</button>
+        <button type="button" data-equip="home" aria-pressed="false">Bodyweight at home</button>
+      </div>
+    </div>
+    <button class="btn" type="button" id="build">Build my programme <span aria-hidden="true">→</span></button>
+    <button class="btn ghost" type="button" id="cancel-setup" hidden style="margin-left:8px">Cancel</button>
+    <p class="hint" id="keep-note" hidden style="margin-top:12px">Changing your setup keeps all your logged sets. Exercises you keep doing carry on from where you were.</p>
+  </section>
+
+  <div id="prog" hidden>
+    <section class="card dark" aria-labelledby="wk-h">
+      <div class="kicker" id="wk-h">Your programme</div>
+      <div class="big" id="big">Week 1</div>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+      <p style="margin-top:14px"><button class="linkbtn" type="button" id="change">Change setup</button></p>
+    </section>
+
+    <section class="card soft" aria-labelledby="fit-h">
+      <h2 id="fit-h">Fitting it around your <em>running</em></h2>
+      <ul class="plain" id="fit" style="margin:0;padding-left:18px;line-height:1.5"></ul>
+    </section>
+
+    <section class="card soft" aria-labelledby="ses-h">
+      <h2 id="ses-h">Today's <em>session</em></h2>
+      <div class="choices tabs" role="group" aria-label="Session" id="tabs"></div>
+      <p class="hint" id="ses-note"></p>
+      <div id="exlist"></div>
+      <div class="field" style="margin-top:18px">
+        <label for="sdate">Date</label>
+        <input type="date" id="sdate" style="max-width:200px">
+      </div>
+      <button class="btn" type="button" id="save">Save session <span aria-hidden="true">→</span></button>
+      <p class="error" id="err" role="alert" hidden></p>
+      <p class="done-msg" id="saved" role="status" hidden></p>
+    </section>
+
+    <section class="card soft" aria-labelledby="pr-h">
+      <h2 id="pr-h">Your <em>progress</em></h2>
+      <p class="hint" id="pr-empty">Log a session and your progress shows here.</p>
+      <table id="pr-table" hidden>
+        <thead><tr><th>Exercise</th><th>Best</th><th>Change</th><th>Trend</th></tr></thead>
+        <tbody id="pr"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px" id="pr-hint" hidden>For weighted lifts, "Best" is your estimated one-rep max from your best set, so a heavier set of 4 and a lighter set of 8 can be compared.</p>
+    </section>
+
+    <section class="card soft" aria-labelledby="hi-h">
+      <h2 id="hi-h">Logged <em>sessions</em></h2>
+      <p class="hint" id="hi-empty">Nothing logged yet.</p>
+      <table id="hi-table" hidden>
+        <thead><tr><th>Date</th><th>Session</th><th>Sets</th><th></th></tr></thead>
+        <tbody id="hi"></tbody>
+      </table>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" type="button" id="export">Back up</button>
+        <label class="btn ghost" for="import" style="cursor:pointer">Restore</label>
+        <input type="file" id="import" accept="application/json,.json" hidden>
+        <button class="btn ghost" type="button" id="reset">Start again</button>
+      </div>
+      <p class="hint" style="margin-top:10px">Everything is saved on this phone or computer only. Back up now and then so you don't lose it if you clear your browser.</p>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Lifting and running in one <em>plan.</em></h2>
+        <p>AI Athlete reads every run, tells you how it went and plans your week to race day.</p>
+      </div>
+      <a class="btn" href="https://www.aiathlete.co.uk/">Get the web app <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">How it works</h3>
+    <p>Heavy, low-rep lifting and plyometrics improve running economy: you use less energy at the same pace, without adding bulk. The programme moves from moderate weights in base building to heavier, lower-rep work as your race gets closer, then drops right down in race week. Progression is "double progression": stay at a weight and add reps until every set reaches the top of the range, then add the smallest jump in weight. "In the tank" is reps in reserve: how many more you could have done. The phase set-ups, weight jumps, deload every fourth week and the drop after two missed sessions are Box settings.</p>
+    <ul>
+      <li>Blagrove RC, Howatson G, Hayes PR. Effects of strength training on the physiologic determinants of middle- and long-distance running performance: a systematic review. <em>Sports Med</em> 2018;48:1117–1149.</li>
+      <li>Beattie K, Kenny IC, Lyons M, Carson BP. The effect of strength training on performance in endurance athletes. <em>Sports Med</em> 2014;44:845–865.</li>
+      <li>Zourdos MC et al. Novel resistance training-specific rating of perceived exertion scale measuring repetitions in reserve. <em>J Strength Cond Res</em> 2016;30:267–275.</li>
+    </ul>
+    <p style="margin-top:10px">Not medical advice. If you're injured or new to lifting, get your technique checked by a coach before going heavy, and stop any exercise that causes pain.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="gym.js"></script>
+<script>
+(function () {
+  'use strict';
+  var G = window.BoxGym;
+  var KEY = 'box-strength';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = load();
+  var pick = { phase: 'base', days: 2, level: 'some', equip: 'gym' };
+  var current = null; // session key on screen
+
+  var PHASE_HINT = {
+    base: 'Moderate weights, 8 to 12 reps. Learn the lifts and build a base.',
+    build: 'Heavier, 4 to 6 reps, and more jumping. The block that does the most for your running.',
+    peak: 'Keep it heavy but do less, so your legs are fresh for key runs.',
+    taper: 'One short session early in the week, nothing new, nothing sore.'
+  };
+  var KIT = { gym: 'Full gym', db: 'Dumbbells', home: 'Bodyweight' };
+  var LEVEL = { 'new': 'New to it', some: 'Lifted before', exp: 'Confident' };
+
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.setup && Array.isArray(s.log)) return s; } catch (e) {}
+    return null;
+  }
+  function persist() { localStorage.setItem(KEY, JSON.stringify(state)); }
+  function todayISO() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  function fmtDate(iso) { var d = new Date(iso + 'T12:00:00'); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+
+  // ---- Setup ----
+  function syncPressed() {
+    ['phase', 'days', 'level', 'equip'].forEach(function (k) {
+      document.querySelectorAll('[data-' + k + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-' + k) === String(pick[k]))); });
+    });
+    $('phase-hint').textContent = PHASE_HINT[pick.phase];
+  }
+  ['phase', 'days', 'level', 'equip'].forEach(function (k) {
+    document.querySelectorAll('[data-' + k + ']').forEach(function (b) {
+      b.addEventListener('click', function () { pick[k] = k === 'days' ? parseInt(b.getAttribute('data-days'), 10) : b.getAttribute('data-' + k); syncPressed(); });
+    });
+  });
+
+  $('build').addEventListener('click', function () {
+    var log = state ? state.log : [];
+    var phaseChanged = !state || state.setup.phase !== pick.phase;
+    state = { setup: { phase: pick.phase, days: pick.days, level: pick.level, equip: pick.equip }, start: phaseChanged ? todayISO() : state.start, log: log };
+    persist();
+    current = null;
+    showProgramme();
+    $('prog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('change').addEventListener('click', function () {
+    pick = Object.assign({}, state.setup); syncPressed();
+    $('setup').hidden = false; $('cancel-setup').hidden = false; $('keep-note').hidden = false;
+    $('setup').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('cancel-setup').addEventListener('click', function () { $('setup').hidden = true; });
+
+  // ---- Programme ----
+  function sessions() { return G.build(state.setup); }
+
+  function history(ex) {
+    var out = [];
+    state.log.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.saved - b.saved; }).forEach(function (s) {
+      s.entries.forEach(function (e) { if (e.ex === ex) out.push({ date: s.date, sets: e.sets }); });
+    });
+    return out;
+  }
+
+  // Suggest the session after the last one logged.
+  function suggested(list) {
+    if (!state.log.length) return list[0].key;
+    var last = state.log.reduce(function (a, b) { return (b.date > a.date || (b.date === a.date && b.saved > a.saved)) ? b : a; });
+    var i = list.map(function (s) { return s.key; }).indexOf(last.session);
+    return list[(i + 1) % list.length].key;
+  }
+
+  function showProgramme() {
+    $('setup').hidden = true;
+    $('prog').hidden = false;
+    var su = state.setup, list = sessions();
+    var wk = G.weekInfo(state.start, new Date(todayISO() + 'T12:00:00'), su.phase);
+    $('big').innerHTML = 'Week ' + wk.week + (wk.deload ? '<small>deload</small>' : '');
+    $('stats').innerHTML = stat('Phase', G.PHASE[su.phase].name, '') + stat('Sessions', su.days, 'a week') + stat('Kit', KIT[su.equip], LEVEL[su.level]);
+    var flags = [];
+    if (wk.deload) flags.push('Deload week: about 40% fewer sets at the same weights. Your body adapts in the easier weeks, so don\'t skip it.');
+    if (su.phase === 'taper') flags.push('Race week: one session only, at least 4 days before the race. Nothing new, nothing to failure.');
+    if (su.level === 'new') flags.push('New to lifting: learn each movement with a light weight first. A coach checking your squat and deadlift once is well worth it.');
+    $('flags').innerHTML = flags.map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    var fit = [
+      'Lift on the same day as a hard run, after it, ideally 6 or more hours later. That keeps your easy days easy.',
+      'Not the day before your long run or a key session. Heavy legs ruin quality running.',
+      'Plyometrics come first in every session, while you\'re fresh. Stop a set when your contacts slow down.',
+      'Expect some soreness for the first 2 weeks. If a run feels flat, cut the next session\'s sets, not the run.'
+    ];
+    if (su.days === 3) fit.push('Three sessions is a lot alongside running. Make the third one (C) the first to drop in a busy week.');
+    if (su.phase === 'peak') fit.push('If a session leaves your legs heavy for a key run, move to 1 session a week until the race.');
+    $('fit').innerHTML = fit.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+
+    if (!current || !list.some(function (s) { return s.key === current; })) current = suggested(list);
+    $('tabs').innerHTML = list.map(function (s) {
+      return '<button type="button" data-sess="' + s.key + '" aria-pressed="' + (s.key === current) + '">' + s.key + ' · ' + s.name + '</button>';
+    }).join('');
+    document.querySelectorAll('[data-sess]').forEach(function (b) {
+      b.addEventListener('click', function () { current = b.getAttribute('data-sess'); showProgramme(); });
+    });
+    renderSession(list.filter(function (s) { return s.key === current; })[0], wk);
+    renderProgress();
+    renderHistory();
+    $('sdate').value = todayISO();
+  }
+
+  function rxText(it, sets) {
+    var e = G.EX[it.ex];
+    var range = it.lo === it.hi ? it.lo : it.lo + '–' + it.hi;
+    var unit = e.type === 'time' ? ' s' : e.type === 'plyo' ? ' contacts' : '';
+    return sets + ' × ' + range + unit + (it.rir != null && e.type !== 'time' ? ' · ' + it.rir + ' in the tank' : '');
+  }
+
+  function lastText(h, type) {
+    if (!h.length) return '';
+    var l = h[h.length - 1];
+    var sets = l.sets.filter(function (s) { return s.reps > 0; });
+    var body = type === 'load'
+      ? sets.map(function (s) { return s.kg + '×' + s.reps; }).join(', ')
+      : sets.map(function (s) { return s.reps + (type === 'time' ? 's' : ''); }).join(', ');
+    return 'Last time (' + fmtDate(l.date) + '): ' + body;
+  }
+
+  function renderSession(s, wk) {
+    $('ses-note').textContent = wk.deload ? 'Deload week: the set counts below are already reduced.' : (s.key === suggested(sessions()) ? 'This is your next session.' : '');
+    var html = '';
+    s.items.forEach(function (it, i) {
+      var e = G.EX[it.ex];
+      var sets = wk.deload ? G.deloadSets(it.sets) : it.sets;
+      var h = history(it.ex);
+      var nx = G.next(it, h);
+      var target;
+      if (nx.action === 'start') target = '<b>First time</b><br>' + nx.note;
+      else if (e.type === 'load') target = '<b>Next: ' + nx.kg + ' kg × ' + nx.reps + '</b><br>' + nx.note;
+      else target = '<b>Next: ' + nx.reps + (e.type === 'time' ? ' s' : e.type === 'plyo' ? ' contacts' : ' reps') + '</b><br>' + nx.note;
+      html += '<div class="ex" data-i="' + i + '">' +
+        '<h3>' + e.name + '</h3>' +
+        '<p class="rx">' + rxText(it, sets) + '</p>' +
+        '<p class="hint" style="margin:0">' + e.cue + '</p>' +
+        '<div class="target">' + target + '</div>' +
+        (h.length ? '<p class="last">' + lastText(h, e.type) + '</p>' : '');
+      for (var k = 0; k < sets; k++) {
+        html += '<div class="setrow"><span class="no">' + (k + 1) + '</span>';
+        if (e.type === 'load') html += '<input type="number" inputmode="decimal" step="0.5" min="0" class="kg" aria-label="Set ' + (k + 1) + ' kg" placeholder="kg" value="' + (nx.kg != null ? nx.kg : '') + '"><span class="x">kg</span>';
+        html += '<input type="number" inputmode="numeric" min="0" class="reps" aria-label="Set ' + (k + 1) + (e.type === 'time' ? ' seconds' : ' reps') + '" placeholder="' + nx.reps + '"><span class="x">' + (e.type === 'time' ? 's' : e.type === 'plyo' ? 'hops' : 'reps') + '</span>';
+        if (e.type === 'load' || e.type === 'bw') html += '<select class="rir" aria-label="Set ' + (k + 1) + ' reps left in the tank"><option value="">Left?</option><option value="0">0 left</option><option value="1">1 left</option><option value="2">2 left</option><option value="3">3 left</option><option value="4">4+ left</option></select>';
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    $('exlist').innerHTML = html;
+    $('err').hidden = true;
+  }
+
+  $('save').addEventListener('click', function () {
+    var list = sessions(), s = list.filter(function (x) { return x.key === current; })[0];
+    var entries = [], err = null;
+    document.querySelectorAll('#exlist .ex').forEach(function (div) {
+      var it = s.items[parseInt(div.getAttribute('data-i'), 10)], e = G.EX[it.ex], sets = [];
+      div.querySelectorAll('.setrow').forEach(function (row) {
+        var reps = num(row.querySelector('.reps').value);
+        if (!reps) return;
+        var kgEl = row.querySelector('.kg'), rirEl = row.querySelector('.rir');
+        var set = { reps: Math.round(reps) };
+        if (kgEl) {
+          set.kg = num(kgEl.value);
+          if (!set.kg) err = 'Enter the weight for each set of ' + e.name + '.';
+        }
+        if (rirEl && rirEl.value !== '') set.rir = parseInt(rirEl.value, 10);
+        if (set.reps > 300) err = 'Check the reps for ' + e.name + '.';
+        sets.push(set);
+      });
+      if (sets.length) entries.push({ ex: it.ex, sets: sets });
+    });
+    var date = $('sdate').value || todayISO();
+    if (!err && !entries.length) err = 'Fill in the reps for at least one set.';
+    if (err) { $('err').textContent = err; $('err').hidden = false; return; }
+    state.log.push({ id: Date.now().toString(36), saved: Date.now(), date: date, session: current, entries: entries });
+    persist();
+    var setCount = entries.reduce(function (a, e) { return a + e.sets.length; }, 0);
+    current = null;
+    showProgramme();
+    $('saved').textContent = 'Saved: ' + setCount + ' sets on ' + fmtDate(date) + '. Your next targets are updated.';
+    $('saved').hidden = false;
+    $('ses-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ---- Progress ----
+  function spark(vals) {
+    if (vals.length < 2) return '';
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), span = hi - lo || 1;
+    var pts = vals.map(function (v, i) { return (i / (vals.length - 1) * 86 + 2).toFixed(1) + ',' + (22 - (v - lo) / span * 18).toFixed(1); }).join(' ');
+    return '<svg class="spark" viewBox="0 0 90 26" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="' + pts.split(' ').pop().split(',')[0] + '" cy="' + pts.split(' ').pop().split(',')[1] + '" r="2.4" fill="var(--accent)"/></svg>';
+  }
+
+  function renderProgress() {
+    var seen = {}, rows = '';
+    state.log.forEach(function (s) { s.entries.forEach(function (e) { seen[e.ex] = true; }); });
+    Object.keys(seen).forEach(function (ex) {
+      var e = G.EX[ex]; if (!e) return;
+      var h = history(ex);
+      var vals = h.map(function (x) {
+        return e.type === 'load' ? G.best(x) : Math.max.apply(null, x.sets.map(function (s) { return s.reps || 0; }));
+      }).filter(function (v) { return v > 0; });
+      if (!vals.length) return;
+      var bestV = Math.max.apply(null, vals), first = vals[0], lastV = vals[vals.length - 1];
+      var change = first ? Math.round((lastV - first) / first * 100) : 0;
+      var unit = e.type === 'load' ? ' kg' : e.type === 'time' ? ' s' : '';
+      rows += '<tr><td><strong>' + e.name + '</strong><br><span class="s">' + vals.length + ' session' + (vals.length === 1 ? '' : 's') + '</span></td>' +
+        '<td class="n">' + (e.type === 'load' ? bestV.toFixed(1) : Math.round(bestV)) + unit + '</td>' +
+        '<td class="n">' + (vals.length > 1 ? (change >= 0 ? '+' : '') + change + '%' : '–') + '</td>' +
+        '<td>' + spark(vals) + '</td></tr>';
+    });
+    $('pr').innerHTML = rows;
+    $('pr-table').hidden = !rows; $('pr-hint').hidden = !rows; $('pr-empty').hidden = !!rows;
+  }
+
+  // ---- History ----
+  function renderHistory() {
+    var list = state.log.slice().sort(function (a, b) { return a.date > b.date ? -1 : a.date < b.date ? 1 : b.saved - a.saved; }).slice(0, 12);
+    var names = {}; sessions().forEach(function (s) { names[s.key] = s.name; });
+    $('hi').innerHTML = list.map(function (s) {
+      var n = s.entries.reduce(function (a, e) { return a + e.sets.length; }, 0);
+      return '<tr><td class="n">' + fmtDate(s.date) + '</td><td>' + (/^[A-C]$/.test(s.session) ? s.session : '') + (names[s.session] ? ' · ' + names[s.session] : '') + '</td><td class="n">' + n + '</td>' +
+        '<td><button class="linkbtn" type="button" data-del="' + String(s.id).replace(/[^a-z0-9]/gi, '') + '">Delete</button></td></tr>';
+    }).join('');
+    $('hi-table').hidden = !list.length; $('hi-empty').hidden = !!list.length;
+    document.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!confirm('Delete this session? Its sets will be gone for good.')) return;
+        var id = b.getAttribute('data-del');
+        state.log = state.log.filter(function (s) { return String(s.id).replace(/[^a-z0-9]/gi, '') !== id; });
+        persist(); showProgramme();
+      });
+    });
+  }
+
+  // ---- Backup ----
+  $('export').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'box-strength-' + todayISO() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('import').addEventListener('change', function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var s = JSON.parse(rd.result);
+        if (!s || !s.setup || !Array.isArray(s.log) || !G.PHASE[s.setup.phase] || !G.LAYOUT[s.setup.days]) throw new Error('bad');
+        s.log = s.log.filter(function (x) { return x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && Array.isArray(x.entries); }).map(function (x) {
+          return { id: String(x.id || Date.now().toString(36)), saved: Number(x.saved) || 0, date: x.date, session: String(x.session), entries: x.entries.filter(function (e) { return G.EX[e.ex] && Array.isArray(e.sets); }).map(function (e) {
+            return { ex: e.ex, sets: e.sets.map(function (t) { var o = { reps: Number(t.reps) || 0 }; if (t.kg != null) o.kg = Number(t.kg) || 0; if (t.rir != null) o.rir = Number(t.rir); return o; }) };
+          }) };
+        });
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s.start)) s.start = todayISO();
+        if (state && state.log.length && !confirm('Replace what is saved here with this backup?')) return;
+        state = { setup: { phase: s.setup.phase, days: s.setup.days, level: LEVEL[s.setup.level] ? s.setup.level : 'some', equip: KIT[s.setup.equip] ? s.setup.equip : 'gym' }, start: s.start, log: s.log };
+        persist(); current = null; showProgramme();
+      } catch (e) { alert('That file isn\'t a Strength Builder backup.'); }
+      ev.target.value = '';
+    };
+    rd.readAsText(f);
+  });
+  $('reset').addEventListener('click', function () {
+    if (!confirm('Delete your programme and every logged session on this device? Back up first if you might want them.')) return;
+    localStorage.removeItem(KEY); state = null;
+    $('prog').hidden = true; $('setup').hidden = false; $('cancel-setup').hidden = true; $('keep-note').hidden = true;
+    syncPressed();
+  });
+
+  syncPressed();
+  if (state) showProgramme();
+})();
+</script>
+</body>
+</html>

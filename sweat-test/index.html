@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweat Test · Box Nutrition &amp; Performance</title>
+<meta name="description" content="Find your sweat rate with one run and a set of scales, then get a drink and salt plan for every leg of your trail race. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 008 ) Sweat Test</span></a>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-unit="km" aria-pressed="true">km</button>
+      <button type="button" data-unit="mi" aria-pressed="false">miles</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">Sweat Test · Trail</div>
+    <h1>Drink what you <em>lose.</em></h1>
+    <p class="lede">One run and a set of scales gives you your sweat rate. Add your race and you get how much to drink, how much salt, and what to fill your flasks with at every aid station.</p>
+  </header>
+
+  <!-- Step 1: the test -->
+  <section class="card soft" aria-labelledby="test-h">
+    <div class="kicker">Step 1</div>
+    <h2 id="test-h">Your sweat <em>test</em></h2>
+    <div class="choices" role="group" aria-label="Have you done a sweat test?">
+      <button type="button" data-mode="test" aria-pressed="true">I've done the test</button>
+      <button type="button" data-mode="guess" aria-pressed="false">Not yet, estimate it</button>
+    </div>
+
+    <div id="how" class="field">
+      <p class="hint" style="margin-top:0"><strong>How to test:</strong> wee, then weigh yourself without clothes. Run for about 60 minutes at race effort, ideally on hills in weather like your race. Note anything you drink. Towel off and weigh again without clothes before you wee or drink.</p>
+    </div>
+
+    <div id="test-fields">
+      <div class="field">
+        <label for="pre">Weight before</label>
+        <div class="row"><input type="number" inputmode="decimal" step="0.1" id="pre" placeholder="70.0"><span class="unit">kg</span></div>
+      </div>
+      <div class="field">
+        <label for="post">Weight after</label>
+        <div class="row"><input type="number" inputmode="decimal" step="0.1" id="post" placeholder="69.2"><span class="unit">kg</span></div>
+        <p class="hint">Use the same scales both times. Scales that read to 0.1 kg are fine.</p>
+      </div>
+      <div class="field">
+        <label for="drank">Drank during the run</label>
+        <div class="row"><input type="number" inputmode="numeric" id="drank" value="0"><span class="unit">ml</span></div>
+      </div>
+      <div class="field">
+        <label for="urine">Weed during the run <span class="mute">(rough guess, optional)</span></label>
+        <div class="row"><input type="number" inputmode="numeric" id="urine" value="0"><span class="unit">ml</span></div>
+      </div>
+      <div class="field">
+        <label for="mins">Run length</label>
+        <div class="row"><input type="number" inputmode="numeric" id="mins" value="60"><span class="unit">minutes</span></div>
+      </div>
+      <div class="field">
+        <span class="label">Weather on the test run</span>
+        <div class="choices" role="group" aria-label="Test weather">
+          <button type="button" data-theat="cool" aria-pressed="true">Cool, under 12°C</button>
+          <button type="button" data-theat="mild" aria-pressed="false">Mild, 12–18°C</button>
+          <button type="button" data-theat="warm" aria-pressed="false">Warm, 18–24°C</button>
+          <button type="button" data-theat="hot" aria-pressed="false">Hot, over 24°C</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="guess-fields" hidden>
+      <div class="field">
+        <label for="kg">Body weight</label>
+        <div class="row"><input type="number" inputmode="decimal" step="0.1" id="kg" placeholder="70"><span class="unit">kg</span></div>
+        <p class="hint">Without a test we use a typical rate for the race-day weather. People vary from about 0.5 to 2 litres an hour, so do the test before your race.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">Salty sweater?</span>
+      <div class="choices" role="group" aria-label="Salty sweater">
+        <button type="button" data-salty="40" aria-pressed="true">No / not sure</button>
+        <button type="button" data-salty="60" aria-pressed="false">Yes: white marks on kit, stinging eyes</button>
+        <button type="button" data-salty="own" aria-pressed="false">I've had a sweat patch test</button>
+      </div>
+      <div class="row" id="own-na" hidden>
+        <input type="number" inputmode="numeric" id="mmol" placeholder="45"><span class="unit">mmol/L sodium</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: the race -->
+  <section class="card soft" aria-labelledby="race-h">
+    <div class="kicker">Step 2</div>
+    <h2 id="race-h">Your <em>race</em></h2>
+    <div class="field">
+      <label for="dist">Distance</label>
+      <div class="row"><input type="number" inputmode="decimal" step="0.1" id="dist" placeholder="50"><span class="unit u-label">km</span></div>
+    </div>
+    <div class="field">
+      <label for="gain">Total climb</label>
+      <div class="row"><input type="number" inputmode="numeric" id="gain" placeholder="2000"><span class="unit">m</span></div>
+    </div>
+    <div class="field">
+      <span class="label">Expected finish time</span>
+      <div class="row">
+        <input class="small" type="number" inputmode="numeric" min="0" max="72" id="f-h" placeholder="h" aria-label="Hours">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="f-m" placeholder="mm" aria-label="Minutes">
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Expected race-day weather</span>
+      <div class="choices" role="group" aria-label="Race weather">
+        <button type="button" data-rheat="cool" aria-pressed="false">Cool, under 12°C</button>
+        <button type="button" data-rheat="mild" aria-pressed="true">Mild, 12–18°C</button>
+        <button type="button" data-rheat="warm" aria-pressed="false">Warm, 18–24°C</button>
+        <button type="button" data-rheat="hot" aria-pressed="false">Hot, over 24°C</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="aid">Aid stations, distance from the start</label>
+      <input type="text" id="aid" placeholder="e.g. 12, 24, 37" style="max-width:340px;font-size:18px">
+      <p class="hint">From the race guide. Separate with commas. Leave blank if there are none.</p>
+    </div>
+    <div class="field" id="leg-climbs" hidden>
+      <span class="label">Climb on each leg <span class="mute">(optional, makes the timings better)</span></span>
+      <div id="leg-inputs"></div>
+      <p class="hint">Blank legs share whatever is left of the total climb.</p>
+    </div>
+    <div class="field">
+      <label for="carry">How much you carry</label>
+      <div class="row"><input type="number" inputmode="numeric" id="carry" value="1000"><span class="unit">ml</span></div>
+      <p class="hint">Two 500 ml soft flasks is 1000 ml. Check your race's mandatory kit too.</p>
+    </div>
+
+    <button class="btn" type="button" id="go">Build my plan <span aria-hidden="true">→</span></button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="sum-h">
+      <div class="kicker" id="sum-h">Your sweat rate</div>
+      <div class="big" id="rate-big">1.0<small>litres per hour</small></div>
+      <p style="margin-top:12px" id="rate-why"></p>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+    </section>
+
+    <section class="card soft" id="leg-card" aria-labelledby="legs-h">
+      <h2 id="legs-h">Leg by <em>leg</em></h2>
+      <table>
+        <thead><tr><th>Leg</th><th>Time</th><th>Drink</th></tr></thead>
+        <tbody id="legs"></tbody>
+      </table>
+      <div id="leg-flags"></div>
+      <p class="hint" style="margin-top:12px">Times share your finish time by distance plus 1 <span class="u-label">km</span> for every 100 m climbed. If you know your splits from last year, trust those.</p>
+    </section>
+
+    <section class="card soft" aria-labelledby="tips-h">
+      <h2 id="tips-h">On the <em>trail</em></h2>
+      <table><tbody id="tips"></tbody></table>
+    </section>
+
+    <section class="card soft" aria-labelledby="est-h">
+      <h2 id="est-h">What's an <em>estimate</em></h2>
+      <table>
+        <thead><tr><th>Number</th><th>Used</th><th>How to get your own</th></tr></thead>
+        <tbody id="estimates"></tbody>
+      </table>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Now plan the <em>carbs.</em></h2>
+        <p>Fuel &amp; Pace works out carbs per hour and when to take each gel.</p>
+      </div>
+      <a class="btn" href="../fuel-pace/">Open Fuel &amp; Pace <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="card soft">
+      <p><strong>Nothing new on race day.</strong> Practise this drinking and salt on your long runs first.</p>
+      <p>If you feel worse the more you drink (nausea, headache, confusion, puffy hands or face), stop drinking plain water, take some salt and tell a medic at the next aid station. That can be low blood sodium, and it is dangerous. Never finish heavier than you started.</p>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">Where the numbers come from</h3>
+    <ul>
+      <li>Sweat rate method and ranges for sweat rate and sweat sodium: Baker. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5371639/">Sweating Rate and Sweat Sodium Concentration in Athletes</a>, Sports Med, 2017.</li>
+      <li>Keep weight loss under about 2%: Sawka et al. <a href="https://pubmed.ncbi.nlm.nih.gov/17277604/">ACSM position stand: exercise and fluid replacement</a>, Med Sci Sports Exerc, 2007.</li>
+      <li>Don't drink more than you sweat, and drink to thirst: Hew-Butler et al. Third International Exercise-Associated Hyponatremia Consensus Statement, Clin J Sport Med, 2015.</li>
+      <li>1 km for every 100 m climbed, the 1 L per hour ceiling, adding 15% to your rate for each step warmer than your test and replacing half your sodium are conventions: Box's working settings where research gives no single number.</li>
+    </ul>
+    <p style="margin-top:10px">General guidance for healthy athletes, not medical advice.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="sweat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.BoxSweat;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { mode: 'test', theat: 'cool', rheat: 'mild', salty: '40' };
+  var unit = 'km';
+  try { if (localStorage.getItem('box-units') === 'mi') unit = 'mi'; } catch (e) {}
+  var last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function press(attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+    });
+  }
+  function bind(attr, fn) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.addEventListener('click', function () { var v = b.getAttribute(attr); press(attr, v); fn(v); });
+    });
+  }
+  function toKm(x) { return unit === 'mi' ? x * S.MILE / 1000 : x; }
+  function fromKm(x) { return unit === 'mi' ? x * 1000 / S.MILE : x; }
+  function d(x) { var v = fromKm(x); return (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + ' ' + unit; }
+
+  bind('data-mode', function (v) {
+    state.mode = v;
+    $('test-fields').hidden = v !== 'test';
+    $('how').hidden = v !== 'test';
+    $('guess-fields').hidden = v !== 'guess';
+  });
+  bind('data-theat', function (v) { state.theat = v; });
+  bind('data-rheat', function (v) { state.rheat = v; });
+  bind('data-salty', function (v) { state.salty = v; $('own-na').hidden = v !== 'own'; });
+  bind('data-unit', function (v) {
+    unit = v;
+    try { localStorage.setItem('box-units', v); } catch (e) {}
+    labels(); drawLegInputs(); if (last) render(last);
+  });
+  press('data-unit', unit);
+
+  function labels() { document.querySelectorAll('.u-label').forEach(function (el) { el.textContent = unit; }); }
+  labels();
+
+  // Per-leg climb inputs appear once the aid stations are known.
+  function legKms() {
+    var total = toKm(num('dist'));
+    if (!total) return [];
+    var pts = String($('aid').value).split(/[\s,;]+/).map(parseFloat).filter(function (x) { return x > 0; }).map(toKm);
+    return S.parseAid(pts.join(','), total);
+  }
+  function drawLegInputs() {
+    var ks = legKms();
+    $('leg-climbs').hidden = ks.length < 2;
+    var old = Array.prototype.map.call(document.querySelectorAll('.leg-gain'), function (i) { return i.value; });
+    var start = 0;
+    $('leg-inputs').innerHTML = ks.map(function (k, i) {
+      var label = 'Leg ' + (i + 1) + ' · ' + d(start) + ' to ' + d(start + k);
+      start += k;
+      return '<div class="row" style="margin-bottom:6px"><input type="number" inputmode="numeric" class="leg-gain" aria-label="' + label + ' climb in metres" style="max-width:120px;font-size:18px" value="' + (old[i] || '') + '"><span class="unit">m · ' + label + '</span></div>';
+    }).join('');
+  }
+  $('aid').addEventListener('input', drawLegInputs);
+  $('dist').addEventListener('input', drawLegInputs);
+
+  function readInput() {
+    var r = { mode: state.mode, theat: state.theat, rheat: state.rheat };
+    if (state.mode === 'test') {
+      var pre = num('pre'), post = num('post'), mins = num('mins');
+      if (!pre || !post) return { error: 'Enter your weight before and after the test run.' };
+      if (pre < 35 || pre > 160 || post < 35 || post > 160) return { error: 'Weights should be between 35 and 160 kg.' };
+      if (Math.abs(pre - post) > 5) return { error: 'More than 5 kg difference. Check the weights.' };
+      if (mins < 20 || mins > 300) return { error: 'Run length should be between 20 and 300 minutes.' };
+      r.test = S.sweatTest({ preKg: pre, postKg: post, drankMl: num('drank'), urineMl: num('urine'), minutes: mins });
+      if (r.test.rate <= 0) return { error: 'Those numbers give no sweat at all. Check the weights and what you drank.' };
+      r.kg = pre;
+      var adj = S.adjustForHeat(r.test.rate, state.theat, state.rheat);
+      r.rate = adj.rate; r.factor = adj.factor;
+    } else {
+      r.kg = num('kg');
+      if (!r.kg) return { error: 'Enter your body weight.' };
+      if (r.kg < 35 || r.kg > 160) return { error: 'Body weight should be between 35 and 160 kg.' };
+      r.rate = S.SWEAT[state.rheat]; r.factor = 1;
+    }
+    if (state.salty === 'own') {
+      r.mmol = num('mmol');
+      if (r.mmol < 5 || r.mmol > 120) return { error: 'Sweat sodium should be between 5 and 120 mmol/L. Check your patch test result.' };
+    } else r.mmol = parseInt(state.salty, 10);
+
+    r.km = toKm(num('dist'));
+    if (!r.km) return { error: 'Enter the race distance.' };
+    r.gain = num('gain');
+    r.hours = num('f-h') + num('f-m') / 60;
+    if (!r.hours) return { error: 'Enter your expected finish time.' };
+    var kmh = r.km / r.hours;
+    if (kmh > 20 || kmh < 1.5) return { error: 'That finish time looks wrong for the distance. Check the hours and minutes.' };
+    r.carry = num('carry');
+
+    var ks = legKms();
+    var inputs = document.querySelectorAll('.leg-gain');
+    var given = 0, blankKm = 0;
+    var g = ks.map(function (k, i) {
+      var v = inputs[i] && inputs[i].value !== '' ? parseFloat(inputs[i].value) : null;
+      if (v !== null && !isNaN(v)) given += v; else blankKm += k;
+      return v;
+    });
+    var left = Math.max(0, r.gain - given);
+    r.legs = ks.map(function (k, i) {
+      return { km: k, gain: g[i] !== null && !isNaN(g[i]) ? g[i] : (blankKm ? left * k / blankKm : 0) };
+    });
+    return r;
+  }
+
+  function cell(html, cls) { return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</td>'; }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function ml(x) { if (x < 1000) return x + ' ml'; var l = (x / 1000).toFixed(2).replace(/0+$/, '').replace(/\.$/, ''); return l + ' L'; }
+
+  function render(r) {
+    var plan = S.fluidPlan(r.rate, r.hours, r.kg);
+    var na = S.sodium(r.rate, r.mmol);
+
+    $('rate-big').innerHTML = r.rate.toFixed(2) + '<small>litres per hour on race day</small>';
+    var why = '';
+    if (r.mode === 'test') {
+      why = 'Your test gave ' + r.test.rate.toFixed(2) + ' L an hour (' + r.test.pct.toFixed(1) + '% of your weight lost).';
+      if (r.factor !== 1) why += ' Race day is ' + (r.factor > 1 ? 'warmer' : 'cooler') + ' than your test, so we scaled it by ' + r.factor.toFixed(2) + '.';
+    } else {
+      why = 'Estimated for the weather. Do the test to make this yours.';
+    }
+    $('rate-why').textContent = why;
+
+    var s = stat('Drink', plan.thirst ? 'To thirst' : ml(plan.perHour), plan.thirst ? 'small sips, up to about 300 ml an hour' : 'per hour');
+    s += stat('Sodium', na.perHour + ' mg', 'per hour <span class="tag">ESTIMATE</span>');
+    s += stat('Total sweat', ml(Math.round(r.rate * r.hours * 1000 / 50) * 50), 'over ' + S.fmtTime(r.hours));
+    s += stat('Weight loss', plan.expectLossPct.toFixed(1) + '%', 'expected by the finish');
+    $('stats').innerHTML = s;
+
+    var flags = r.mode === 'test' ? r.test.flags.slice() : [];
+    if (plan.capped && plan.expectLossPct > 2) flags.push('You sweat faster than you can comfortably drink, so expect to finish about ' + plan.expectLossPct.toFixed(1) + '% down. Start fully hydrated, slow down on exposed climbs in the heat, and drink at every station.');
+    if (plan.thirst) flags.push('Over this race you lose less than 2% of your weight without drinking much, so drink when thirsty rather than to a schedule.');
+    $('flags').innerHTML = flags.map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    // Legs
+    var legs = S.legs(r.legs, r.hours, plan.thirst ? 300 : plan.perHour, na.perHour, r.carry);
+    var start = 0;
+    $('legs').innerHTML = legs.map(function (l, i) {
+      var from = start; start += l.km;
+      var name = legs.length === 1 ? 'Start to finish' : (i === 0 ? 'Start' : 'Aid ' + i) + '&nbsp;→ ' + (i === legs.length - 1 ? 'Finish' : 'Aid&nbsp;' + (i + 1));
+      var sub = d(l.km) + ' · ' + Math.round(l.gain) + ' m climb';
+      var drink = ml(l.ml) + '<span class="s">' + l.mg + ' mg sodium' + (l.short ? '<br><strong style="color:var(--accent)">More than you carry</strong>' : '') + '</span>';
+      return '<tr>' + cell('<strong>' + name + '</strong><span class="s">' + sub + '</span>') +
+        cell(S.fmtTime(l.hours) + '<span class="s">at ' + S.fmtTime(l.endsAt) + '</span>', 'n') +
+        cell(drink, 'n') + '</tr>';
+    }).join('');
+    var short = legs.filter(function (l) { return l.short; });
+    var lf = '';
+    if (short.length) {
+      var worst = Math.max.apply(null, short.map(function (l) { return l.ml; }));
+      lf += '<div class="flag">On ' + (short.length === 1 ? 'one leg' : short.length + ' legs') + ' you need more than the ' + ml(r.carry) + ' you carry. Carry ' + ml(Math.ceil(worst / 250) * 250) + ' for that stretch, or drink 300 to 500 ml at the station before you leave.</div>';
+    }
+    if (r.carry && !short.length) lf += '<div class="flag">Your ' + ml(r.carry) + ' covers every leg. Fill to the amount shown, not always to the top, so you are not carrying weight you won\'t drink.</div>';
+    $('leg-flags').innerHTML = lf;
+
+    // Tips
+    var t = '';
+    t += '<tr>' + cell('<strong>Little and often</strong><span class="s">A few mouthfuls every 10 to 15 minutes empties from the stomach better than big gulps.</span>') + '</tr>';
+    t += '<tr>' + cell('<strong>Drink more on the climbs</strong><span class="s">You sweat most on long climbs, and power hiking makes it easy to drink. Descents are harder to drink on.</span>') + '</tr>';
+    t += '<tr>' + cell('<strong>Salt in your bottle or as capsules</strong><span class="s">About ' + na.perHour + ' mg sodium an hour. Electrolyte drinks list sodium per serving on the label. Gels and crisps at stations count too.</span>') + '</tr>';
+    if (r.hours >= 4) t += '<tr>' + cell('<strong>Check yourself at each station</strong><span class="s">Pale yellow urine and still sweating: on track. Not weeing for hours or dark urine: drink more. Puffy fingers or sloshing stomach: drink less.</span>') + '</tr>';
+    if (r.rheat === 'warm' || r.rheat === 'hot') t += '<tr>' + cell('<strong>Cool from the outside</strong><span class="s">Pour water over your head and neck at stations and streams. It cools you without adding to what your gut has to absorb.</span>') + '</tr>';
+    $('tips').innerHTML = t;
+
+    // Estimates
+    var est = '';
+    est += '<tr>' + cell('<strong>Sweat rate</strong>') + cell(r.rate.toFixed(2) + ' L/h', 'n') + cell('<span class="s">' + (r.mode === 'test' ? 'Measured. Repeat it in different weather; sweat rate can change by 50% or more between a cool and hot day.' : 'Do the weigh-in test above on a 60-minute run.') + '</span>') + '</tr>';
+    est += '<tr>' + cell('<strong>Sweat sodium</strong>') + cell(r.mmol + ' mmol/L', 'n') + cell('<span class="s">' + (state.salty === 'own' ? 'From your patch test.' : 'A sweat patch test. Athletes range from about 10 to 90.') + '</span>') + '</tr>';
+    est += '<tr>' + cell('<strong>Sodium replaced</strong>') + cell('50%', 'n') + cell('<span class="s">You lose about ' + Math.round(na.lossMg) + ' mg an hour. Replacing half is normal and keeps the amounts easy to take.</span>') + '</tr>';
+    est += '<tr>' + cell('<strong>Leg times</strong>') + cell('Estimate', 'n') + cell('<span class="s">Use last year\'s results for your finish time, or your own GPS data from the course.</span>') + '</tr>';
+    $('estimates').innerHTML = est;
+
+    $('leg-card').hidden = false;
+    $('results').hidden = false;
+  }
+
+  $('go').addEventListener('click', function () {
+    var r = readInput();
+    var err = $('err');
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true;
+    last = r;
+    render(r);
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race Pack · Box Nutrition &amp; Performance</title>
+<meta name="description" content="Exactly what fuel to pack for each leg and drop bag, plus a kit checklist you tick off the night before. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+<style>
+  .check { list-style: none; padding: 0; margin: 0 0 18px; }
+  .check li { border-top: 1px solid var(--line); }
+  .check li:last-child { border-bottom: 1px solid var(--line); }
+  .check label { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; cursor: pointer; font-size: 16px; font-weight: 500; }
+  .check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--ink); flex: none; }
+  .check .s { display: block; font-size: 13px; color: var(--mute); font-weight: 400; }
+  .check input:checked + span { color: var(--mute); text-decoration: line-through; }
+  .check .tag { text-decoration: none; }
+  .progress { height: 6px; background: rgba(14,14,14,0.1); border-radius: 3px; overflow: hidden; margin: 6px 0 22px; }
+  .progress i { display: block; height: 100%; background: var(--ink); width: 0; transition: width 0.2s; }
+  .where td:first-child { white-space: nowrap; padding-right: 18px; }
+  .ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .ghost:hover { background: var(--ink); color: var(--bg); }
+  @media print {
+    .bar, header .lede, #setup, .cta, .sources, footer, .noprint { display: none !important; }
+    .card { background: none !important; color: #000 !important; padding: 0; margin-top: 18px; }
+    .card.dark .kicker, .card.dark .s { color: #555 !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 010 ) Race Pack</span></a>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-unit="km" aria-pressed="true">km</button>
+      <button type="button" data-unit="mi" aria-pressed="false">miles</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">Race Pack · The night before</div>
+    <h1>Pack it <em>once.</em></h1>
+    <p class="lede">Tell it your race and what you fuel with. You get exactly how many gels, drink mix and salt to put in your vest and each drop bag, and a kit list to tick off.</p>
+  </header>
+
+  <section class="card soft" id="setup" aria-labelledby="race-h">
+    <h2 id="race-h">Your <em>race</em></h2>
+    <div class="choices" role="group" aria-label="Race type">
+      <button type="button" data-type="trail" aria-pressed="true">Trail / ultra</button>
+      <button type="button" data-type="road" aria-pressed="false">Road</button>
+      <button type="button" data-type="hyrox" aria-pressed="false">HYROX</button>
+    </div>
+
+    <div class="field" data-show="trail road">
+      <label for="dist">Distance</label>
+      <div class="row"><input type="number" inputmode="decimal" step="0.1" id="dist" placeholder="50"><span class="unit u-label">km</span></div>
+    </div>
+    <div class="field" data-show="trail">
+      <label for="gain">Total climb</label>
+      <div class="row"><input type="number" inputmode="numeric" id="gain" placeholder="2000"><span class="unit">m</span></div>
+    </div>
+    <div class="field">
+      <span class="label">Expected finish time</span>
+      <div class="row">
+        <input class="small" type="number" inputmode="numeric" min="0" max="72" id="f-h" placeholder="h" aria-label="Hours">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="f-m" placeholder="mm" aria-label="Minutes">
+      </div>
+    </div>
+    <div class="field" data-show="trail">
+      <label for="aid">Aid stations, distance from the start</label>
+      <input type="text" id="aid" placeholder="e.g. 12, 24, 37" style="max-width:340px;font-size:18px">
+    </div>
+    <div class="field" data-show="trail">
+      <label for="drops">Drop bags at aid station number</label>
+      <input type="text" id="drops" placeholder="e.g. 2" style="max-width:200px;font-size:18px">
+      <p class="hint">Leave blank if there are none. Aid 1 is the first station.</p>
+    </div>
+    <div class="field">
+      <span class="label">Weather</span>
+      <div class="choices" role="group" aria-label="Weather">
+        <button type="button" data-heat="cool" aria-pressed="false">Cool or wet, under 12°C</button>
+        <button type="button" data-heat="mild" aria-pressed="true">Mild, 12–18°C</button>
+        <button type="button" data-heat="warm" aria-pressed="false">Warm, 18–24°C</button>
+        <button type="button" data-heat="hot" aria-pressed="false">Hot, over 24°C</button>
+      </div>
+    </div>
+    <div class="field" data-show="trail">
+      <span class="label">Running in the dark?</span>
+      <div class="choices" role="group" aria-label="Dark">
+        <button type="button" data-dark="no" aria-pressed="true">No</button>
+        <button type="button" data-dark="yes" aria-pressed="false">Yes, or might be</button>
+      </div>
+    </div>
+
+    <h2 style="margin-top:28px">You</h2>
+    <div class="field">
+      <label for="kg">Body weight</label>
+      <div class="row"><input type="number" inputmode="decimal" step="0.1" id="kg" placeholder="70"><span class="unit">kg</span></div>
+    </div>
+    <div class="field">
+      <label for="gut">Most carbs you've taken per hour in training</label>
+      <select id="gut">
+        <option value="0">I haven't fuelled in training yet</option>
+        <option value="30">About 30 g</option>
+        <option value="40">About 40 g</option>
+        <option value="50">About 50 g</option>
+        <option value="60" selected>About 60 g</option>
+        <option value="75">About 75 g</option>
+        <option value="90">90 g or more</option>
+      </select>
+    </div>
+    <div class="field" data-show="trail">
+      <label for="rate">Sweat rate <span class="mute">(optional)</span></label>
+      <div class="row"><input type="number" inputmode="decimal" step="0.05" id="rate" placeholder="from Sweat Test"><span class="unit">L per hour</span></div>
+      <p class="hint">Don't know it? <a href="../sweat-test/">Do the Sweat Test</a>, or leave blank and we estimate it from the weather.</p>
+    </div>
+    <div class="field">
+      <span class="label">Salty sweater?</span>
+      <div class="choices" role="group" aria-label="Salty sweater">
+        <button type="button" data-salty="40" aria-pressed="true">No / not sure</button>
+        <button type="button" data-salty="60" aria-pressed="false">Yes</button>
+      </div>
+    </div>
+
+    <h2 style="margin-top:28px">Your <em>fuel</em></h2>
+    <div class="field">
+      <label for="gel">Carbs in one gel</label>
+      <div class="row"><input type="number" inputmode="numeric" id="gel" value="25"><span class="unit">g</span></div>
+    </div>
+    <div class="field" data-show="trail">
+      <span class="label">Drink mix <span class="mute">(set carbs to 0 if you use plain water)</span></span>
+      <div class="row">
+        <input type="number" inputmode="numeric" id="mix-c" value="0" style="max-width:110px"><span class="unit">g carbs</span>
+        <input type="number" inputmode="numeric" id="mix-na" value="0" style="max-width:120px"><span class="unit">mg sodium</span>
+      </div>
+      <div class="row" style="margin-top:8px"><span class="unit">per</span><input type="number" inputmode="numeric" id="mix-ml" value="500" style="max-width:110px"><span class="unit">ml serving</span></div>
+    </div>
+    <div class="field">
+      <label for="cap">Sodium in one salt capsule or tab <span class="mute">(0 if you don't use them)</span></label>
+      <div class="row"><input type="number" inputmode="numeric" id="cap" value="0"><span class="unit">mg</span></div>
+    </div>
+
+    <button class="btn" type="button" id="go">Build my pack <span aria-hidden="true">→</span></button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="sum-h">
+      <div class="kicker" id="sum-h">Shopping list</div>
+      <div class="big" id="big">0<small>gels</small></div>
+      <p style="margin-top:12px" id="why"></p>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+    </section>
+
+    <section class="card soft" aria-labelledby="where-h">
+      <h2 id="where-h">Where it <em>goes</em></h2>
+      <table class="where"><tbody id="where"></tbody></table>
+    </section>
+
+    <section class="card soft" id="legs-card" aria-labelledby="legs-h">
+      <h2 id="legs-h">Leg by <em>leg</em></h2>
+      <table>
+        <thead><tr><th>Leg</th><th>Time</th><th>Eat and drink</th></tr></thead>
+        <tbody id="legs"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">Spares are one extra gel per leg, in case you drop one or a station runs out.</p>
+    </section>
+
+    <section class="card soft" aria-labelledby="kit-h">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <h2 id="kit-h" style="margin-bottom:0">Kit <em>check</em></h2>
+        <span class="kicker" id="count">0 of 0 packed</span>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+      <div id="kit"></div>
+      <p class="hint"><span class="tag">USUAL MANDATORY</span> marks kit most UK trail races require. Your race's own list always wins, and some races check it at registration.</p>
+      <div class="row noprint" style="margin-top:16px">
+        <button class="btn" type="button" id="print">Print list <span aria-hidden="true">→</span></button>
+        <button class="btn ghost" type="button" id="reset">Untick all</button>
+      </div>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Check the <em>numbers.</em></h2>
+        <p>Fuel &amp; Pace explains your carb target. Sweat Test measures how much you really need to drink.</p>
+      </div>
+      <a class="btn" href="../sweat-test/">Open Sweat Test <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="card soft">
+      <p><strong>Nothing new on race day.</strong> Pack only gels, drinks and salt you have used on long runs.</p>
+      <p>If you feel worse the more you drink (nausea, headache, confusion, puffy hands), stop drinking plain water, take some salt and tell a medic. That can be low blood sodium, and it is dangerous.</p>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">Where the numbers come from</h3>
+    <ul>
+      <li>Carbs per hour by race length: Thomas, Erdman, Burke. <a href="https://pubmed.ncbi.nlm.nih.gov/26891166/">Nutrition and Athletic Performance</a>, ACSM joint position, 2016. Never more than about 10 g an hour above what your gut has handled (convention, as in Fuel &amp; Pace).</li>
+      <li>Drink and sodium amounts: as in Sweat Test (Sawka 2007; Baker 2017; Hew-Butler 2015).</li>
+      <li>One spare gel per leg, rounding, and the kit lists are conventions: Box's working settings, based on common UK trail race rules.</li>
+    </ul>
+    <p style="margin-top:10px">General guidance for healthy athletes, not medical advice.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="../fuel-pace/fuel.js"></script>
+<script src="../sweat-test/sweat.js"></script>
+<script src="pack.js"></script>
+<script>
+(function () {
+  'use strict';
+  var B = window.BoxFuel, S = window.BoxSweat, P = window.BoxPack;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { type: 'trail', heat: 'mild', dark: false, salty: 40 };
+  var unit = 'km';
+  try { if (localStorage.getItem('box-units') === 'mi') unit = 'mi'; } catch (e) {}
+  var ticked = {};
+  try { ticked = JSON.parse(localStorage.getItem('box-pack-ticks') || '{}') || {}; } catch (e) { ticked = {}; }
+  var last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function press(attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+    });
+  }
+  function bind(attr, fn) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.addEventListener('click', function () { var v = b.getAttribute(attr); press(attr, v); fn(v); });
+    });
+  }
+  function showFields() {
+    document.querySelectorAll('[data-show]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-show').split(' ').indexOf(state.type) === -1;
+    });
+  }
+  function labels() { document.querySelectorAll('.u-label').forEach(function (el) { el.textContent = unit; }); }
+  function toKm(x) { return unit === 'mi' ? x * S.MILE / 1000 : x; }
+  function fromKm(x) { return unit === 'mi' ? x * 1000 / S.MILE : x; }
+  function d(x) { var v = fromKm(x); return (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + ' ' + unit; }
+
+  bind('data-type', function (v) { state.type = v; showFields(); });
+  bind('data-heat', function (v) { state.heat = v; });
+  bind('data-dark', function (v) { state.dark = v === 'yes'; });
+  bind('data-salty', function (v) { state.salty = parseInt(v, 10); });
+  bind('data-unit', function (v) { unit = v; try { localStorage.setItem('box-units', v); } catch (e) {} labels(); if (last) render(last); });
+  press('data-unit', unit); labels(); showFields();
+
+  function readInput() {
+    var r = { type: state.type, heat: state.heat, dark: state.dark, mmol: state.salty };
+    r.hours = num('f-h') + num('f-m') / 60;
+    if (!r.hours) return { error: 'Enter your expected finish time.' };
+    r.kg = num('kg');
+    if (!r.kg) return { error: 'Enter your body weight.' };
+    if (r.kg < 35 || r.kg > 160) return { error: 'Body weight should be between 35 and 160 kg.' };
+    r.gel = num('gel');
+    if (r.gel < 10 || r.gel > 60) return { error: 'Gel carbs should be between 10 and 60 g.' };
+    r.gut = parseInt($('gut').value, 10);
+    r.cap = num('cap');
+    r.mixC = 0; r.mixNa = 0; r.mixMl = 500;
+    if (r.type === 'hyrox') {
+      if (r.hours > 3) return { error: 'That looks long for HYROX. Check the hours and minutes.' };
+      r.legs = [{ km: 0, gain: 0 }];
+      return r;
+    }
+    r.km = toKm(num('dist'));
+    if (!r.km) return { error: 'Enter the race distance.' };
+    var kmh = r.km / r.hours;
+    if (kmh > 25 || kmh < 1.5) return { error: 'That finish time looks wrong for the distance. Check the hours and minutes.' };
+    if (r.type === 'road') { r.legs = [{ km: r.km, gain: 0 }]; return r; }
+
+    r.gain = num('gain');
+    r.rate = num('rate');
+    if (r.rate && (r.rate < 0.2 || r.rate > 2.5)) return { error: 'Sweat rate should be between 0.2 and 2.5 litres an hour.' };
+    r.mixC = num('mix-c'); r.mixNa = num('mix-na'); r.mixMl = num('mix-ml') || 500;
+    var pts = String($('aid').value).split(/[\s,;]+/).map(parseFloat).filter(function (x) { return x > 0; }).map(toKm);
+    var ks = S.parseAid(pts.join(','), r.km);
+    r.legs = ks.map(function (k) { return { km: k, gain: r.gain * k / r.km }; });
+    r.drops = String($('drops').value).split(/[\s,;]+/).map(function (x) { return parseInt(x, 10); })
+      .filter(function (x) { return x >= 1 && x < r.legs.length; });
+    return r;
+  }
+
+  function cell(html, cls) { return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</td>'; }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function items(p, mix) {
+    var out = [];
+    if (p.gels) out.push(plural(p.gels, 'gel', 'gels') + (p.spare ? ' + 1 spare' : ''));
+    else if (p.spare) out.push('1 spare gel');
+    if (mix && p.servings) out.push(p.servings + ' drink mix ' + (p.servings === 1 ? 'serving' : 'servings'));
+    if (p.caps) out.push(plural(p.caps, 'salt capsule', 'salt capsules'));
+    return out.length ? out.join(', ') : 'Nothing to carry';
+  }
+
+  function render(r) {
+    var c = B.carbTarget(r.hours, r.gut);
+    if (r.type === 'hyrox' && c.target > 30) {
+      // Convention: eating is hard between stations, so HYROX packs are capped at 30 g an hour.
+      c = { band: c.band, target: 30, flags: ['HYROX is hard to eat during, so this packs up to 30 g an hour: a gel before the start and one around halfway. Fuel & Pace has the full race-day plan.'] };
+    }
+    var trail = r.type === 'trail';
+    var rate = trail ? (r.rate || S.SWEAT[r.heat]) : S.SWEAT[r.heat];
+    var fluid = S.fluidPlan(rate, r.hours, r.kg);
+    var mlh = trail ? (fluid.thirst ? 300 : fluid.perHour) : 0;
+    var na = S.sodium(rate, r.mmol);
+    var naH = r.hours >= 1 && r.type !== 'hyrox' ? na.perHour : 0;
+    var mix = trail && r.mixC > 0;
+
+    // Leg times by effort distance; packing per leg.
+    var legs = trail ? S.legs(r.legs, r.hours, mlh, naH, 0) : [{ km: r.km || 0, gain: 0, hours: r.hours, endsAt: r.hours, ml: 0, mg: 0 }];
+    var packs = legs.map(function (l) {
+      return P.packLeg({ hours: l.hours, carbsPerHour: c.target, mlPerHour: mix ? mlh : 0, naPerHour: r.cap ? naH : 0,
+        gel: r.gel, mixCarbs: r.mixC, mixNa: r.mixNa, mixMl: r.mixMl, cap: r.cap, spare: c.target > 0 && r.type !== 'hyrox' });
+    });
+
+    // Where each leg's fuel is packed: the latest drop bag at or before the leg's start, else the vest.
+    var drops = (r.drops || []).slice().sort(function (a, b) { return a - b; });
+    var place = legs.map(function (l, i) {
+      var at = 0;
+      drops.forEach(function (dn) { if (dn <= i) at = dn; });
+      return at;
+    });
+    var tot = { gels: 0, spare: 0, servings: 0, caps: 0 };
+    var byPlace = {};
+    packs.forEach(function (p, i) {
+      tot.gels += p.gels; tot.spare += p.spare; tot.servings += p.servings; tot.caps += p.caps;
+      var k = place[i];
+      byPlace[k] = byPlace[k] || { gels: 0, spare: 0, servings: 0, caps: 0, legs: [] };
+      byPlace[k].gels += p.gels; byPlace[k].spare += p.spare; byPlace[k].servings += p.servings; byPlace[k].caps += p.caps;
+      byPlace[k].legs.push(i);
+    });
+
+    // Headline
+    var allGels = tot.gels + tot.spare;
+    $('big').innerHTML = allGels + '<small>' + (allGels === 1 ? 'gel' : 'gels') + (tot.spare ? ', including ' + tot.spare + ' spare' : '') + '</small>';
+    var why = c.target ? 'Fuelling at ' + c.target + ' g of carbs an hour for ' + S.fmtTime(r.hours) + '. ' : 'At this length you don\'t need carbs during. ';
+    if (mix) why += 'Drink mix supplies part of it, so you need fewer gels.';
+    else if (trail) why += 'Plain water, so all the carbs come from gels.';
+    $('why').textContent = why;
+    var s = stat('Carbs', c.target + ' g', 'per hour');
+    if (trail) s += stat('Drink', fluid.thirst ? 'To thirst' : mlh + ' ml', fluid.thirst ? 'up to about 300 ml an hour' : 'per hour' + (r.rate ? '' : ' <span class="tag">ESTIMATE</span>'));
+    else if (r.type === 'road' && r.hours >= 1) s += stat('Drink', 'To thirst', 'at the water stations');
+    if (mix) s += stat('Drink mix', tot.servings, (tot.servings === 1 ? 'serving' : 'servings') + ' of ' + r.mixMl + ' ml');
+    if (r.cap) s += stat('Salt caps', tot.caps, r.cap + ' mg each');
+    else if (naH) s += stat('Sodium', naH + ' mg', 'per hour <span class="tag">ESTIMATE</span>');
+    $('stats').innerHTML = s;
+    $('flags').innerHTML = c.flags.concat(
+      !r.cap && naH && !(mix && r.mixNa) ? ['You are not packing salt. Over ' + S.fmtTime(r.hours) + ' you need about ' + naH + ' mg sodium an hour: from capsules, a salty drink mix, or salty food at stations.'] : []
+    ).map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    // Where it goes
+    var w = '';
+    Object.keys(byPlace).sort(function (a, b) { return a - b; }).forEach(function (k) {
+      var b = byPlace[k];
+      var name = k === '0' ? 'Vest at the start' : 'Drop bag at Aid ' + k;
+      if (r.type === 'road') name = 'Gel belt or pockets';
+      if (r.type === 'hyrox') name = 'Before the start or Roxzone';
+      var legsTxt = trail && legs.length > 1 ? '<span class="s">Covers leg ' + b.legs.map(function (i) { return i + 1; }).join(', ') + '</span>' : '';
+      w += '<tr>' + cell('<strong>' + name + '</strong>' + legsTxt) + cell(items(b, mix)) + '</tr>';
+    });
+    if (mix) w += '<tr>' + cell('<strong>Tip</strong>') + cell('<span class="s">Pack drink mix as powder sachets and make it up at each station. Only fill flasks for the leg ahead.</span>') + '</tr>';
+    $('where').innerHTML = w;
+
+    // Legs
+    $('legs-card').hidden = !trail || legs.length < 2;
+    if (trail) {
+      $('legs').innerHTML = legs.map(function (l, i) {
+        var name = (i === 0 ? 'Start' : 'Aid ' + i) + '&nbsp;→ ' + (i === legs.length - 1 ? 'Finish' : 'Aid&nbsp;' + (i + 1));
+        var p = packs[i];
+        var drink = mix ? '' : (l.ml ? '<span class="s">Drink about ' + l.ml + ' ml</span>' : '');
+        var gelEvery = p.gels && !mix ? '<span class="s">A gel about every ' + Math.round(l.hours * 60 / p.gels) + ' min</span>' : '';
+        return '<tr>' + cell('<strong>' + name + '</strong><span class="s">' + d(l.km) + (drops.indexOf(i) > -1 ? ' · drop bag' : '') + '</span>') +
+          cell(S.fmtTime(l.hours), 'n') + cell(items(p, mix) + gelEvery + drink) + '</tr>';
+      }).join('');
+    }
+
+    // Kit
+    var groups = P.kitFor(r.type, { dark: r.dark && trail, weather: r.heat, drop: trail && drops.length > 0 });
+    $('kit').innerHTML = groups.map(function (g) {
+      return '<h3 style="margin-top:14px">' + g[0] + '</h3><ul class="check">' + g[1].map(function (it) {
+        var id = 'k-' + it[0];
+        return '<li><label><input type="checkbox" data-k="' + it[0] + '"' + (ticked[it[0]] ? ' checked' : '') + '><span>' + it[1] +
+          (it[3] ? ' <span class="tag">USUAL MANDATORY</span>' : '') + (it[2] ? '<span class="s">' + it[2] + '</span>' : '') + '</span></label></li>';
+      }).join('') + '</ul>';
+    }).join('');
+    // Fuel goes on the list too
+    count();
+    $('results').hidden = false;
+  }
+
+  function count() {
+    var boxes = document.querySelectorAll('#kit input');
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+    $('count').textContent = n + ' of ' + boxes.length + ' packed';
+    $('bar').style.width = boxes.length ? (n / boxes.length * 100) + '%' : '0';
+  }
+  function save() { try { localStorage.setItem('box-pack-ticks', JSON.stringify(ticked)); } catch (e) {} }
+  $('kit').addEventListener('change', function (e) {
+    var k = e.target.getAttribute('data-k'); if (!k) return;
+    ticked[k] = e.target.checked; save(); count();
+  });
+  $('reset').addEventListener('click', function () {
+    ticked = {}; save();
+    document.querySelectorAll('#kit input').forEach(function (b) { b.checked = false; });
+    count();
+  });
+  $('print').addEventListener('click', function () { window.print(); });
+
+  $('go').addEventListener('click', function () {
+    var r = readInput();
+    var err = $('err');
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true;
+    last = r;
+    render(r);
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

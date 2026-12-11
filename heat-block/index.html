@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Block · Box Nutrition &amp; Performance</title>
+<meta name="description" content="A sauna or hot bath plan after training to build blood volume, aerobic fitness and heat tolerance. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+<style>#plan td:first-child { white-space: nowrap; padding-right: 18px; }</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 009 ) Heat Block</span></a>
+  </div>
+
+  <header>
+    <div class="kicker">Heat Block · Sauna &amp; hot bath</div>
+    <h1>Train hard. Then <em>sit in the heat.</em></h1>
+    <p class="lede">Heat after training grows your blood volume. More blood means more oxygen to the muscles and a cooler body in hot races. Here's a three-week sauna block or a six-day hot bath block, timed to your race.</p>
+  </header>
+
+  <section class="card soft" aria-labelledby="set-h">
+    <h2 id="set-h">Your <em>block</em></h2>
+
+    <div class="field">
+      <span class="label">What do you have?</span>
+      <div class="choices" role="group" aria-label="Method">
+        <button type="button" data-method="sauna" aria-pressed="true">A sauna</button>
+        <button type="button" data-method="bath" aria-pressed="false">A bath at home</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">What's it for?</span>
+      <div class="choices" role="group" aria-label="Goal">
+        <button type="button" data-goal="fitness" aria-pressed="true">Fitter in normal weather</button>
+        <button type="button" data-goal="heat" aria-pressed="false">A hot race</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">Used to heat?</span>
+      <div class="choices" role="group" aria-label="Experience">
+        <button type="button" data-new="yes" aria-pressed="true">New to it</button>
+        <button type="button" data-new="no" aria-pressed="false">I use a sauna or hot bath often</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="race">Race date <span class="mute">(optional)</span></label>
+      <input type="date" id="race" style="font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
+      <p class="hint">Gives you the dates to start and finish.</p>
+    </div>
+
+    <button class="btn" type="button" id="go">Build my block <span aria-hidden="true">→</span></button>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="sum-h">
+      <div class="kicker" id="sum-h">Your block</div>
+      <div class="big" id="big">3<small>weeks</small></div>
+      <p style="margin-top:12px" id="why"></p>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+    </section>
+
+    <section class="card soft" aria-labelledby="plan-h">
+      <h2 id="plan-h">The <em>plan</em></h2>
+      <table>
+        <thead id="plan-head"></thead>
+        <tbody id="plan"></tbody>
+      </table>
+    </section>
+
+    <section class="card soft" aria-labelledby="rules-h">
+      <h2 id="rules-h">Every <em>session</em></h2>
+      <table><tbody id="rules"></tbody></table>
+    </section>
+
+    <section class="card soft" aria-labelledby="exp-h">
+      <h2 id="exp-h">What to <em>expect</em></h2>
+      <table><tbody id="expect"></tbody></table>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Then retest your <em>sweat.</em></h2>
+        <p>Heat training usually makes you sweat sooner and more. Redo the Sweat Test before your race so your drinks plan keeps up.</p>
+      </div>
+      <a class="btn" href="../sweat-test/">Open Sweat Test <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="card soft">
+      <p><strong>Not for everyone.</strong> Skip heat sessions and speak to your GP first if you have a heart condition, low or high blood pressure, are pregnant, or take medication that affects heart rate, blood pressure or sweating.</p>
+      <p>Get out straight away if you feel dizzy, sick, confused or get a headache. Never drink alcohol before or during. Never use a sauna or hot bath alone if you are new to it.</p>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">Where the numbers come from</h3>
+    <ul>
+      <li>Post-exercise sauna, 3 weeks: plasma volume +7%, run to exhaustion +32% (about 2% in a time trial). Six runners. Scoon et al. <a href="https://pubmed.ncbi.nlm.nih.gov/16877041/">Effect of post-exercise sauna bathing on the endurance performance of competitive male runners</a>, J Sci Med Sport, 2007.</li>
+      <li>Sauna about 28 min, 3 times a week for 3 weeks: VO₂max and speed at 4 mmol lactate rose more than training alone. Twenty runners. Kirby et al. <a href="https://pubmed.ncbi.nlm.nih.gov/33211153/">Intermittent post-exercise sauna bathing improves markers of exercise capacity</a>, Eur J Appl Physiol, 2021.</li>
+      <li>Hot bath, 40°C up to 40 min after a 40-min run, 6 days in a row: heat adaptations in trained and recreational runners. Zurawlew et al. <a href="https://www.frontiersin.org/articles/10.3389/fphys.2018.01824/full">Post-exercise hot water immersion elicits heat acclimation adaptations</a>, Front Physiol, 2018.</li>
+      <li>Hot bath adaptations kept for at least 2 weeks: Zurawlew et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6722194">Post-exercise hot water immersion elicits heat acclimation adaptations that are retained for at least two weeks</a>, Front Physiol, 2019.</li>
+      <li>Rehydrate 1.25 to 1.5 L per kg lost: Sawka et al. <a href="https://pubmed.ncbi.nlm.nih.gov/17277604/">ACSM position stand: exercise and fluid replacement</a>, Med Sci Sports Exerc, 2007.</li>
+      <li>Beginners' build-up, when to finish before a race and the bath version of the fitness block are conventions: Box's working settings where research gives no single answer.</li>
+    </ul>
+    <p style="margin-top:10px">General guidance for healthy athletes, not medical advice.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="heat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var H = window.BoxHeat;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { method: 'sauna', goal: 'fitness', isNew: true };
+
+  function press(attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+    });
+  }
+  function bind(attr, fn) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.addEventListener('click', function () { var v = b.getAttribute(attr); press(attr, v); fn(v); });
+    });
+  }
+  bind('data-method', function (v) { state.method = v; });
+  bind('data-goal', function (v) { state.goal = v; });
+  bind('data-new', function (v) { state.isNew = v === 'yes'; });
+
+  function cell(html, cls) { return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</td>'; }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function day(d) { return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+
+  function render() {
+    var sauna = state.method === 'sauna';
+    var heat = state.goal === 'heat';
+    var raceVal = $('race').value;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var race = raceVal ? new Date(raceVal + 'T00:00:00') : null;
+    var sc = H.schedule(state.method, state.goal, race, today);
+
+    // Headline
+    if (sauna) $('big').innerHTML = '3<small>weeks · 3–4 sessions a week</small>';
+    else if (heat) $('big').innerHTML = '6<small>days in a row</small>';
+    else $('big').innerHTML = '3<small>weeks · 3 baths a week</small>';
+
+    var why;
+    if (sauna && !heat) why = 'A sauna straight after training, three or four times a week. In runners this raised plasma volume about 7% and improved VO₂max and lactate threshold more than training alone.';
+    else if (sauna) why = 'A sauna straight after training builds heat tolerance without changing your sessions. Finish about a week before you race.';
+    else if (heat) why = 'An easy 40-minute run, then straight into a 40°C bath, six days in a row. The adaptations last at least two weeks, so it fits before your taper.';
+    else why = 'A hot bath straight after training, three times a week. The bath research is mostly about heat races, so this fitness version is our adaptation of it. A sauna has more evidence for VO₂max.';
+    $('why').textContent = why;
+
+    var s = '';
+    if (sc.start) {
+      s += stat('Start', day(sc.start));
+      s += stat('Finish', day(sc.end), (sc.t.endBefore) + ' days before race day');
+      s += stat('Race', day(race), sc.daysToRace + ' days away');
+    } else {
+      s += stat('Heat', sauna ? '80–100°C' : '40°C', sauna ? 'Finnish or dry sauna' : 'check with a bath thermometer');
+      s += stat('Length', sauna ? '25–30 min' : 'up to 40 min', 'when you are used to it');
+      s += stat('When', 'After training', 'within 15 minutes');
+    }
+    $('stats').innerHTML = s;
+
+    var flags = [];
+    if (sc.start && sc.tooLate) {
+      if (sc.daysToRace < sc.t.endBefore + 1) flags.push('Your race is too close to start a heat block now. Save it for your next race; heat on top of a taper adds fatigue for little gain.');
+      else flags.push('You are later than ideal, so start today and stop ' + sc.t.endBefore + ' days before the race. A shorter block still helps: most heat adaptations start within the first week.');
+    }
+    if (sc.start && !sc.tooLate && (sc.start - today) / 86400000 > 60) flags.push('That is a while away. Heat adaptations fade over weeks, so do this block nearer the time.');
+    $('flags').innerHTML = flags.map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    // Plan table
+    if (sauna || !heat) {
+      $('plan-head').innerHTML = '<tr><th>Week</th><th>Sessions</th><th>Minutes</th></tr>';
+      var weeks = sauna ? H.saunaWeeks(state.isNew) : [1, 2, 3].map(function (w) {
+        var m = state.isNew ? ['20', '30', '30–40'][w - 1] : '30–40';
+        return { week: w, sessions: '3', minutes: m, temp: '40°C', note: 'After training. Shoulders under, head out.' };
+      });
+      $('plan').innerHTML = weeks.map(function (w) {
+        var when = sc.start ? '<span class="s">from ' + day(H.addDays(sc.start, (w.week - 1) * 7)) + '</span>' : '';
+        return '<tr>' + cell('<strong>Week ' + w.week + '</strong>' + when) + cell(w.sessions, 'n') + cell('<strong>' + w.minutes + ' min</strong><span class="s">' + w.temp + '. ' + w.note + '</span>') + '</tr>';
+      }).join('');
+    } else {
+      $('plan-head').innerHTML = '<tr><th>Day</th><th>In the bath</th></tr>';
+      $('plan').innerHTML = H.bathDays(state.isNew).map(function (d) {
+        var when = sc.start ? '<span class="s">' + day(H.addDays(sc.start, d.day - 1)) + '</span>' : '';
+        return '<tr>' + cell('<strong>Day ' + d.day + '</strong>' + when) + cell('<strong>' + d.minutes + ' min</strong><span class="s">' + d.temp + '. ' + d.note + '</span>') + '</tr>';
+      }).join('');
+    }
+
+    // Rules
+    var r = '';
+    r += '<tr>' + cell('<strong>Straight after training</strong><span class="s">Go in within about 15 minutes, while you are still warm. Easy or steady days work best. Keep heat away from the hours before a hard session.</span>') + '</tr>';
+    r += '<tr>' + cell('<strong>Weigh before and after</strong><span class="s">Drink 1.25 to 1.5 litres for every kg you lose, with some salt or a salty meal. Lose 1 kg and that is about ' + H.rehydrate(1).lo + '–' + H.rehydrate(1).hi + ' ml.</span>') + '</tr>';
+    r += '<tr>' + cell('<strong>Sips while in, refill after</strong><span class="s">Small sips are fine if you need them. Do the real rehydrating afterwards.</span>') + '</tr>';
+    if (!sauna) r += '<tr>' + cell('<strong>Keep the water at 40°C</strong><span class="s">Use a bath thermometer and top up with hot water as it cools. Shoulders under, head out. Have someone in the house.</span>') + '</tr>';
+    if (sauna) r += '<tr>' + cell('<strong>Sit on the top bench</strong><span class="s">It is hottest there. On the lower bench, stay a little longer.</span>') + '</tr>';
+    r += '<tr>' + cell('<strong>Get up slowly</strong><span class="s">Blood pools in your legs. Sit for a minute before you stand, and cool down with a lukewarm shower.</span>') + '</tr>';
+    r += '<tr>' + cell('<strong>Expect a dip</strong><span class="s">Training can feel harder for the first week. Drop one hard session if your legs are heavy.</span>') + '</tr>';
+    $('rules').innerHTML = r;
+
+    // Expect
+    var e = '';
+    e += '<tr>' + cell('<strong>Week 1</strong><span class="s">Resting heart rate may drop and you start sweating sooner. Some tiredness is normal.</span>') + '</tr>';
+    e += '<tr>' + cell('<strong>Weeks 2–3</strong><span class="s">Plasma volume up, heart rate lower at the same pace, better in the heat.</span>') + '</tr>';
+    e += '<tr>' + cell('<strong>How big</strong><span class="s">Small studies, so treat these as typical, not promised: about a 2% faster time trial after 3 weeks of sauna (Scoon 2007). Heat helps most if you are not already used to it.</span>') + '</tr>';
+    e += '<tr>' + cell('<strong>Check it worked</strong><span class="s">Compare resting heart rate and heart rate at a fixed easy pace before and after. A lab VO₂max and lactate test gives the clearest answer.</span>') + '</tr>';
+    $('expect').innerHTML = e;
+
+    $('results').hidden = false;
+  }
+
+  $('go').addEventListener('click', function () {
+    render();
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

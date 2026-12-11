@@ -5,6 +5,10 @@ const B = require('../fuel-pace/fuel.js');
 const S = require('../sweat-test/sweat.js');
 const H = require('../heat-block/heat.js');
 const P = require('../race-pack/pack.js');
+const M = require('../mas/mas.js');
+const C = require('../critical-speed/cs.js');
+const V = require('../vo2max/vo2.js');
+const D = require('../drift-test/drift.js');
 let fail = 0;
 const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } else console.log('ok  ', m); };
 const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m} (${a.toFixed ? a.toFixed(2) : a} vs ${b})`);
@@ -71,5 +75,46 @@ ok(pk.gels === 5 && pk.spare === 1, '2 h at 60 g/h, 25 g gels -> 5 gels + spare:
 const pm = P.packLeg({ hours: 2, carbsPerHour: 60, mlPerHour: 500, naPerHour: 500, gel: 25, mixCarbs: 30, mixNa: 300, mixMl: 500, cap: 250, spare: false });
 ok(pm.servings === 2 && pm.gels === 3 && pm.caps === 2, 'mix covers 60 g -> 3 gels, caps for remaining 400 mg: ' + JSON.stringify(pm));
 ok(P.kitFor('trail', { dark: true, weather: 'hot', drop: true }).length === 6, 'trail kit groups');
+
+// MAS
+const ma = M.fromRun(1500, 360);
+near(ma.kmh, 15, 0.001, 'MAS 1500 m in 6 min = 15 km/h');
+ok(ma.flags.length === 0 && M.fromRun(1000, 200).flags.length === 1 && M.fromRun(2400, 600).flags.length === 1, 'MAS flags outside 4-8 min');
+const ms = M.sessions(ma.mas);
+ok(ms[0].metres[0] === 125 && ms[0].offMetres === 65, '30-30 at 15 km/h: 125 m on, 65 m jog');
+ok(ms[1].metres[0] === 70 && ms[1].metres[1] === 75, '15-15 at 110-120%: 70-75 m');
+ok(ms[2].metres[0] === 675 && ms[2].metres[1] === 715, '3 min at 90-95%: 675-715 m');
+
+// Critical speed
+const cf = C.fit([{ metres: 1000, seconds: 180 }, { metres: 3600, seconds: 720 }]);
+near(cf.cs, 2600 / 540, 1e-9, 'CS two-point');
+near(cf.dPrime, 1000 - 180 * 2600 / 540, 1e-6, "D' two-point");
+ok(cf.flags.length === 0, 'clean 3 + 12 min test has no flags');
+const c3 = C.fit([{ metres: 1000, seconds: 180 }, { metres: 2000, seconds: 390 }, { metres: 3600, seconds: 720 }]);
+ok(c3.r2 > 0.99 && c3.cs > 4.7 && c3.cs < 4.9, 'three-point fit');
+ok(C.fit([{ metres: 1000, seconds: 240 }, { metres: 3600, seconds: 720 }]).error, "negative D' rejected");
+near(C.timeToEmpty(4, 200, 5), 200, 1e-9, "D' 200 m at 1 m/s above CS lasts 200 s");
+ok(C.timeToEmpty(4, 200, 4) === Infinity, 'at CS: no limit');
+const cp = C.predict(cf.cs, cf.dPrime, 5000);
+ok(cp.ok && Math.abs(cp.seconds - (5000 - cf.dPrime) / cf.cs) < 1e-9, '5K prediction');
+const cr = C.reps(4, 200);
+near(cr[1].repSec, 0.6 * 200 / 0.4, 1e-6, 'rep at 110% uses 60% of D\'');
+ok(cr[0].restSec === 180 && cr[3].restSec >= 60, 'rest 60 s to 3 min');
+
+// VO2max
+near(V.cooper(3000), 55.78, 0.01, 'Cooper 3000 m');
+near(V.hrMaxFromAge(40), 180, 1e-9, 'Tanaka 40 y');
+near(V.hrRatio(190, 50), 58.14, 0.01, 'Uth 190/50');
+near(V.rockport(70, 40, true, 15, 130), 42.47, 0.05, 'Rockport 70 kg, 40 y, male, 15 min, 130 bpm');
+const vc = V.combine([{ value: 50, weight: 2 }, { value: 56 }]);
+near(vc.best, 52, 1e-9, 'weighted combine');
+ok(vc.spread === 6, 'spread');
+near(V.litres(50, 70), 3.5, 1e-9, 'absolute VO2max');
+
+// Drift
+near(D.decoupling({ pace: 300, hr: 140 }, { pace: 300, hr: 147 }), 4.76, 0.01, 'steady pace, HR up 7');
+near(D.decoupling({ pace: 300, hr: 140 }, { pace: 315, hr: 140 }), 4.76, 0.01, 'steady HR, pace slower');
+ok(D.verdict(2).key === 'below' && D.verdict(4.2).key === 'at' && D.verdict(7).key === 'above' && D.verdict(-1).key === 'negative', 'drift verdicts');
+ok(D.gap(140, 165).deficient && !D.gap(152, 165).deficient, 'aerobic gap over 10%');
 console.log(fail ? `\n${fail} failed` : '\nall passed');
 process.exit(fail ? 1 : 0);

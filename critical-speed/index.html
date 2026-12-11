@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Speed · Box Nutrition &amp; Performance</title>
+<meta name="description" content="Two hard runs give you your critical speed and D′: the line between steady and unsustainable, and how far you can run past it. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 012 ) Critical Speed</span></a>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-unit="km" aria-pressed="true">km</button>
+      <button type="button" data-unit="mi" aria-pressed="false">miles</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">Critical speed · Two runs</div>
+    <h1>Find the line. Then <em>spend it.</em></h1>
+    <p class="lede">Critical speed is the fastest you can run and stay steady. Above it, you have a fixed tank called D′. Two hard runs give you both, and how long any faster pace will last.</p>
+  </header>
+
+  <section class="card soft" aria-labelledby="runs-h">
+    <h2 id="runs-h">Your <em>runs</em></h2>
+    <p class="hint" style="margin-bottom:16px">Best: a 3-minute and a 12-minute all-out run, on separate days or 30+ minutes apart, on a track. Enter the distance and time of each. Recent races of 800 m to 5K work too.</p>
+    <div id="rows"></div>
+    <button class="btn ghost" type="button" id="add" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">+ Add a third run</button>
+    <div style="height:16px"></div>
+    <button class="btn" type="button" id="go">Show my critical speed <span aria-hidden="true">→</span></button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="cs-h">
+      <div class="kicker" id="cs-h">Your critical speed</div>
+      <div class="big" id="big">0</div>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+    </section>
+
+    <section class="card soft" aria-labelledby="last-h">
+      <h2 id="last-h">How long it <em>lasts</em></h2>
+      <p class="hint" style="margin-bottom:12px">Any pace faster than critical speed empties D′. Pick a pace to see when.</p>
+      <div class="field">
+        <span class="label">Pace per <span class="u-label">km</span></span>
+        <div class="row">
+          <input class="small" type="number" inputmode="numeric" min="1" max="15" id="q-m" placeholder="m" aria-label="Minutes">
+          <span class="sep">:</span>
+          <input class="small" type="number" inputmode="numeric" min="0" max="59" id="q-s" placeholder="ss" aria-label="Seconds">
+        </div>
+      </div>
+      <p id="q-out" style="font-weight:600"></p>
+      <table style="margin-top:12px">
+        <thead><tr><th>Race</th><th>All-out time</th><th>Pace per <span class="u-label">km</span></th></tr></thead>
+        <tbody id="preds"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">The model is good for efforts of about 2 to 20 minutes. Longer races are run below critical speed, so they aren't shown.</p>
+    </section>
+
+    <section class="card soft" aria-labelledby="train-h">
+      <h2 id="train-h">Training with <em>D′</em></h2>
+      <table>
+        <thead><tr><th>Speed</th><th>Pace per <span class="u-label">km</span></th><th>Empty after</th><th>Rep</th><th>Rest</th></tr></thead>
+        <tbody id="reps"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">Each rep uses about 60% of D′, so you finish it hard but can repeat it. Start with 4 to 6 reps. Steady runs and tempo sit just below critical speed: about <strong id="tempo"></strong> per <span class="u-label">km</span> and slower.</p>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Train either side of the <em>line.</em></h2>
+        <p>AI Athlete reads every run, tells you how it went and plans your week to race day.</p>
+      </div>
+      <a class="btn" href="https://www.aiathlete.co.uk/">Get the web app <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">How it works</h3>
+    <p>Distance against time for all-out runs falls on a straight line. Its slope is your critical speed and where it starts is D′. With three runs, the line is a best fit. The 60% of D′ per rep, the rest times and the warning limits are Box settings.</p>
+    <ul>
+      <li>Hill DW. The critical power concept: a review. <em>Sports Med</em> 1993;16:237–254.</li>
+      <li>Jones AM, Vanhatalo A, Burnley M, Morton RH, Poole DC. Critical power: implications for determination of VO₂max and exercise tolerance. <em>Med Sci Sports Exerc</em> 2010;42:1876–1890.</li>
+    </ul>
+    <p style="margin-top:10px">These are estimates for training, not medical advice. If you have a heart condition or any doubt about your health, check with your doctor before a maximal test.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="../field-test/field.js"></script>
+<script src="cs.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.BoxField, C = window.BoxCS;
+  var $ = function (id) { return document.getElementById(id); };
+  var unit = localStorage.getItem('box-units') === 'mi' ? 'mi' : 'km';
+  var last = null, nRows = 0;
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function setPressed(attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)); });
+  }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function per() { return unit === 'mi' ? 'mile' : 'km'; }
+  function paceTxt(ms) { return F.fmtPace(1000 / ms, unit); }
+  function speedTxt(ms) { return unit === 'mi' ? (ms * 3600 / F.MILE).toFixed(1) + ' mph' : (ms * 3.6).toFixed(1) + ' km/h'; }
+  function dur(s) { return s < 60 ? Math.round(s) + ' s' : F.fmtTime(s); }
+
+  function addRow(ph) {
+    nRows++;
+    var i = nRows, d = document.createElement('div');
+    d.className = 'field';
+    d.innerHTML = '<span class="label">Run ' + i + (i === 3 ? ' (optional)' : '') + '</span>' +
+      '<div class="row"><input type="number" inputmode="numeric" min="200" max="10000" id="d' + i + '" placeholder="' + ph[0] + '" aria-label="Run ' + i + ' metres"><span class="unit">m in</span>' +
+      '<input class="small" type="number" inputmode="numeric" min="0" max="40" id="m' + i + '" placeholder="mm" aria-label="Run ' + i + ' minutes"><span class="sep">:</span>' +
+      '<input class="small" type="number" inputmode="numeric" min="0" max="59" id="s' + i + '" placeholder="ss" aria-label="Run ' + i + ' seconds"></div>';
+    $('rows').appendChild(d);
+  }
+  addRow(['1000', '3:00']); addRow(['3600', '12:00']);
+  $('add').addEventListener('click', function () { addRow(['2000', '']); $('add').hidden = true; });
+
+  document.querySelectorAll('[data-unit]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      unit = b.getAttribute('data-unit');
+      localStorage.setItem('box-units', unit);
+      setPressed('data-unit', unit);
+      if (last) render(last);
+    });
+  });
+  setPressed('data-unit', unit);
+
+  function readInput() {
+    var trials = [];
+    for (var i = 1; i <= nRows; i++) {
+      var d = num('d' + i), t = num('m' + i) * 60 + num('s' + i);
+      if (!d && !t) continue;
+      if (!d || !t) return { error: 'Run ' + i + ' needs both a distance and a time.' };
+      var kmh = d / t * 3.6;
+      if (kmh < 7 || kmh > 30) return { error: 'Run ' + i + ': that distance and time look wrong together.' };
+      trials.push({ metres: d, seconds: t });
+    }
+    if (trials.length < 2) return { error: 'Enter at least two runs.' };
+    var f = C.fit(trials);
+    if (f.error) return { error: f.error };
+    return f;
+  }
+
+  function query() {
+    if (!last) return;
+    var sec = num('q-m') * 60 + num('q-s');
+    var out = $('q-out');
+    if (!sec) { out.textContent = ''; return; }
+    var secKm = unit === 'mi' ? sec * 1000 / F.MILE : sec;
+    var v = 1000 / secKm;
+    var t = C.timeToEmpty(last.cs, last.dPrime, v);
+    out.textContent = t === Infinity
+      ? 'That is at or below your critical speed. In theory D′ never empties; in practice fuel, heat and fatigue set the limit.'
+      : 'At that pace D′ empties after about ' + dur(t) + ', covering ' + Math.round(v * t) + ' m.';
+  }
+  $('q-m').addEventListener('input', query);
+  $('q-s').addEventListener('input', query);
+
+  function render(r) {
+    document.querySelectorAll('.u-label').forEach(function (el) { el.textContent = per(); });
+    $('big').innerHTML = paceTxt(r.cs) + '<small>per ' + per() + '</small>';
+    $('stats').innerHTML = stat('Speed', speedTxt(r.cs), '') +
+      stat('D′', Math.round(r.dPrime) + ' m', 'distance you can run above it') +
+      stat('Per 400 m lap', F.fmtTime(400 / r.cs), '');
+    $('flags').innerHTML = r.flags.map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    var pb = $('preds'); pb.innerHTML = '';
+    [['800 m', 800], ['1,500 m', 1500], ['Mile', F.MILE], ['3,000 m', 3000], ['5K', 5000]].forEach(function (x) {
+      var p = C.predict(r.cs, r.dPrime, x[1]);
+      if (!p.ok) return;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + x[0] + '</strong></td><td class="n">' + F.fmtTime(p.seconds) + '</td><td class="n">' + F.fmtPace(p.seconds / (x[1] / 1000), unit) + '</td>';
+      pb.appendChild(tr);
+    });
+
+    var rb = $('reps'); rb.innerHTML = '';
+    C.reps(r.cs, r.dPrime).forEach(function (x) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + Math.round(x.pct * 100) + '%</strong></td><td class="n">' + paceTxt(x.speed) + '</td><td class="n">' + dur(x.empty) + '</td><td class="n">' + x.repMetres + ' m<br><span class="s">' + dur(x.repSec) + '</span></td><td>' + dur(x.restSec) + ' jog</td>';
+      rb.appendChild(tr);
+    });
+    $('tempo').textContent = paceTxt(r.cs * 0.95);
+    $('results').hidden = false;
+    query();
+  }
+
+  $('go').addEventListener('click', function () {
+    var r = readInput(), err = $('err');
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true; last = r; render(r);
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

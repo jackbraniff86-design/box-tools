@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Test · Box Nutrition &amp; Performance</title>
+<meta name="description" content="One steady hour shows how much your heart rate drifts, and where your aerobic threshold sits: the top of your easy running. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 014 ) Drift Test</span></a>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-unit="km" aria-pressed="true">km</button>
+      <button type="button" data-unit="mi" aria-pressed="false">miles</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">Drift test · Aerobic threshold</div>
+    <h1>One steady hour. Find your <em>easy.</em></h1>
+    <p class="lede">Run an hour at one steady effort. If your heart rate climbs (or your pace drops) by more than about 5%, you were above your aerobic threshold. Under it, you've found the top of your easy running.</p>
+  </header>
+
+  <section class="card soft" aria-labelledby="how-h">
+    <h2 id="how-h">How to run <em>it</em></h2>
+    <p>Warm up for 10 to 15 minutes, then run 60 minutes on a flat loop, track or treadmill. Pick one and keep it steady: <strong>the same pace</strong> (your heart rate will rise), or <strong>the same heart rate</strong> (your pace will slow). Start at the top of what feels easy, where you can still talk in full sentences. Go out fed and in cool weather if you can.</p>
+    <p>Afterwards, split the 60 minutes into two halves in your watch app and read the average pace and heart rate for each half. Leave the warm-up out.</p>
+  </section>
+
+  <section class="card soft" aria-labelledby="in-h">
+    <h2 id="in-h">Your <em>halves</em></h2>
+    <div class="field">
+      <label for="mins">Length of the steady part</label>
+      <div class="row"><input type="number" inputmode="numeric" min="20" max="180" id="mins" value="60"><span class="unit">minutes</span></div>
+    </div>
+    <div class="field">
+      <span class="label">First half: average pace per <span class="u-label">km</span> and heart rate</span>
+      <div class="row">
+        <input class="small" type="number" inputmode="numeric" min="2" max="15" id="p1-m" placeholder="m" aria-label="First half pace minutes">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="p1-s" placeholder="ss" aria-label="First half pace seconds">
+        <input class="small" type="number" inputmode="numeric" min="80" max="210" id="h1" placeholder="bpm" aria-label="First half heart rate" style="margin-left:12px">
+        <span class="unit">bpm</span>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Second half: average pace per <span class="u-label">km</span> and heart rate</span>
+      <div class="row">
+        <input class="small" type="number" inputmode="numeric" min="2" max="15" id="p2-m" placeholder="m" aria-label="Second half pace minutes">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="p2-s" placeholder="ss" aria-label="Second half pace seconds">
+        <input class="small" type="number" inputmode="numeric" min="80" max="210" id="h2" placeholder="bpm" aria-label="Second half heart rate" style="margin-left:12px">
+        <span class="unit">bpm</span>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Where did you run?</span>
+      <div class="choices" role="group" aria-label="Route">
+        <button type="button" data-route="flat" aria-pressed="true">Flat loop, track or treadmill</button>
+        <button type="button" data-route="hilly" aria-pressed="false">Hills, wind or stops</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="lthr">Threshold heart rate <span class="tag">OPTIONAL</span></label>
+      <div class="row"><input type="number" inputmode="numeric" min="100" max="220" id="lthr" placeholder="e.g. 168"><span class="unit">bpm</span></div>
+      <p class="hint">If you know it (Field Test explains how to find it), we compare your aerobic and lactate thresholds.</p>
+    </div>
+    <button class="btn" type="button" id="go">Show my drift <span aria-hidden="true">→</span></button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="d-h">
+      <div class="kicker" id="d-h">Your drift</div>
+      <div class="big" id="big">0</div>
+      <p id="verdict" style="margin-top:12px;font-weight:600"></p>
+      <p id="action" style="margin-top:8px"></p>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+    </section>
+
+    <section class="card soft" id="gap-card" hidden aria-labelledby="gap-h">
+      <h2 id="gap-h">Aerobic vs lactate <em>threshold</em></h2>
+      <p id="gap"></p>
+    </section>
+
+    <section class="card soft" aria-labelledby="scale-h">
+      <h2 id="scale-h">Reading the <em>number</em></h2>
+      <table>
+        <thead><tr><th>Drift</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td class="n"><strong>Under 3.5%</strong></td><td><span class="s">Below your aerobic threshold. Retest about 5 bpm higher.</span></td></tr>
+          <tr><td class="n"><strong>3.5 to 5%</strong></td><td><span class="s">At your aerobic threshold. That heart rate is the top of your easy running.</span></td></tr>
+          <tr><td class="n"><strong>Over 5%</strong></td><td><span class="s">Above it. Retest about 5 bpm lower.</span></td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">Retest every 4 to 6 weeks. As your aerobic base grows, the same heart rate gives a faster pace with less drift.</p>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Keep easy runs <em>easy.</em></h2>
+        <p>AI Athlete reads every run, tells you how it went and plans your week to race day.</p>
+      </div>
+      <a class="btn" href="https://www.aiathlete.co.uk/">Get the web app <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">How it works</h3>
+    <p>Speed divided by heart rate is how far you run per heartbeat. Drift is how much that falls from the first half to the second. The 3.5% and 5% cut-offs and the 10% gap between thresholds follow Uphill Athlete; Friel uses 5% as the mark of good aerobic endurance. The 5 bpm retest steps are a Box setting.</p>
+    <ul>
+      <li>Johnston S, House S, Jornet K. <em>Training for the Uphill Athlete</em>. Patagonia, 2019.</li>
+      <li>Friel J. Aerobic decoupling (Pa:HR). <em>The Triathlete's Training Bible</em>, VeloPress.</li>
+    </ul>
+    <p style="margin-top:10px">Heat, hills, dehydration, poor sleep and running fasted all add drift. These are estimates for training, not medical advice.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="../field-test/field.js"></script>
+<script src="drift.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.BoxField, D = window.BoxDrift;
+  var $ = function (id) { return document.getElementById(id); };
+  var unit = localStorage.getItem('box-units') === 'mi' ? 'mi' : 'km';
+  var route = 'flat', last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function setPressed(attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)); });
+  }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function labels() { document.querySelectorAll('.u-label').forEach(function (el) { el.textContent = unit === 'mi' ? 'mile' : 'km'; }); }
+  // Pace entered per km or per mile -> seconds per km
+  function toSecKm(sec) { return unit === 'mi' ? sec * 1000 / F.MILE : sec; }
+
+  document.querySelectorAll('[data-route]').forEach(function (b) {
+    b.addEventListener('click', function () { route = b.getAttribute('data-route'); setPressed('data-route', route); });
+  });
+  document.querySelectorAll('[data-unit]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      unit = b.getAttribute('data-unit');
+      localStorage.setItem('box-units', unit);
+      setPressed('data-unit', unit);
+      labels();
+      if (last) render(read());
+    });
+  });
+  setPressed('data-unit', unit); labels();
+
+  function read() {
+    var p1 = num('p1-m') * 60 + num('p1-s'), p2 = num('p2-m') * 60 + num('p2-s');
+    var h1 = num('h1'), h2 = num('h2'), mins = num('mins');
+    if (!p1 || !p2) return { error: 'Enter the average pace for both halves.' };
+    if (!h1 || !h2) return { error: 'Enter the average heart rate for both halves.' };
+    if (h1 < 80 || h1 > 210 || h2 < 80 || h2 > 210) return { error: 'Heart rates should be between 80 and 210 bpm.' };
+    var k1 = toSecKm(p1), k2 = toSecKm(p2);
+    if (k1 < 150 || k1 > 720 || k2 < 150 || k2 > 720) return { error: 'Those paces look wrong. Check the minutes and seconds, and the km / miles switch.' };
+    var lthr = num('lthr');
+    if (lthr && (lthr < 100 || lthr > 220)) return { error: 'Threshold heart rate should be between 100 and 220 bpm.' };
+    return { h1: { pace: k1, hr: h1 }, h2: { pace: k2, hr: h2 }, mins: mins || 60, lthr: lthr || null };
+  }
+
+  function render(r) {
+    var pct = D.decoupling(r.h1, r.h2);
+    var v = D.verdict(pct);
+    $('big').innerHTML = pct.toFixed(1) + '<small>%</small>';
+    $('verdict').textContent = v.title + '.';
+    var hr = Math.round(r.h1.hr), aet = null;
+    var act = {
+      negative: 'You ran more efficiently in the second half. Usually the warm-up crept into the first half, or the second half was downhill or with the wind. If it was clean, you were well below threshold: retest at about ' + (hr + 5) + ' bpm.',
+      below: 'You can run a little harder and still stay aerobic. Your aerobic threshold is above ' + hr + ' bpm. Retest at about ' + (hr + 5) + ' bpm.',
+      at: 'Your aerobic threshold is about ' + hr + ' bpm. Use it as the top of your easy runs.',
+      above: 'That was too hard to stay aerobic for an hour. Your aerobic threshold is below ' + hr + ' bpm. Retest at about ' + (hr - 5) + ' bpm, and keep easy runs under it.',
+      'well-above': 'That was well above your aerobic threshold. Retest at about ' + (hr - 10) + ' bpm, and keep easy runs under it for now.'
+    }[v.key];
+    $('action').textContent = act;
+    if (v.key === 'at') aet = hr;
+
+    $('stats').innerHTML =
+      stat('First half', F.fmtPace(r.h1.pace, unit) + ' · ' + r.h1.hr, 'pace · bpm') +
+      stat('Second half', F.fmtPace(r.h2.pace, unit) + ' · ' + r.h2.hr, 'pace · bpm') +
+      stat('Easy runs', v.key === 'at' ? 'Up to ' + hr : v.move > 0 ? 'Up to ' + hr + '+' : 'Under ' + (hr + v.move), 'bpm' + (v.key === 'at' ? '' : ', until you retest'));
+
+    var flags = D.check(r.mins, route === 'flat');
+    $('flags').innerHTML = flags.map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    if (r.lthr && aet) {
+      var g = D.gap(aet, r.lthr);
+      $('gap').innerHTML = 'Your aerobic threshold (' + aet + ' bpm) is <strong>' + g.pct.toFixed(0) + '%</strong> below your threshold heart rate (' + r.lthr + ' bpm). ' +
+        (g.deficient
+          ? 'A gap over 10% means your aerobic base is behind your top end. More easy running, and fewer hard sessions for a while, usually closes it.'
+          : 'A gap of 10% or less means your aerobic base is well developed. Hard sessions will pay off.');
+      $('gap-card').hidden = false;
+    } else if (r.lthr) {
+      $('gap').textContent = 'Once a retest lands between 3.5% and 5%, we can compare your aerobic threshold with your threshold heart rate of ' + r.lthr + ' bpm.';
+      $('gap-card').hidden = false;
+    } else $('gap-card').hidden = true;
+
+    $('results').hidden = false;
+  }
+
+  $('go').addEventListener('click', function () {
+    var r = read(), err = $('err');
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true; last = r; render(r);
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAS Calculator · Box Nutrition &amp; Performance</title>
+<meta name="description" content="Find your maximal aerobic speed from a 5 or 6 minute run, then get the exact distances for 30-30s, 15-15s and long reps. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 011 ) MAS Calculator</span></a>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-unit="km" aria-pressed="true">km</button>
+      <button type="button" data-unit="mi" aria-pressed="false">miles</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">MAS · Maximal aerobic speed</div>
+    <h1>Six minutes. Every rep <em>measured.</em></h1>
+    <p class="lede">Your maximal aerobic speed is the slowest speed that takes you to your VO₂ max. Find it with one short, hard run, and get the distance to cover in every interval.</p>
+  </header>
+
+  <section class="card soft" aria-labelledby="test-h">
+    <h2 id="test-h">Your <em>run</em></h2>
+    <div class="choices" role="group" aria-label="Test type">
+      <button type="button" data-test="6" aria-pressed="true">6-minute run</button>
+      <button type="button" data-test="5" aria-pressed="false">5-minute run</button>
+      <button type="button" data-test="tt" aria-pressed="false">A time trial</button>
+    </div>
+
+    <div id="in-fixed">
+      <div class="field">
+        <label for="dist">Distance covered</label>
+        <div class="row">
+          <input type="number" inputmode="numeric" min="500" max="3000" id="dist" placeholder="1500">
+          <span class="unit">metres</span>
+        </div>
+        <p class="hint">After a 10 to 15 minute warm-up, run as far as you can in the time. Even effort, nothing left at the end. A track is easiest: count laps (400 m each) and add the part lap.</p>
+      </div>
+    </div>
+
+    <div id="in-tt" hidden>
+      <div class="field">
+        <label for="tt-d">Distance</label>
+        <div class="row">
+          <input type="number" inputmode="numeric" min="800" max="3000" id="tt-d" placeholder="1600">
+          <span class="unit">metres</span>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">Your time</span>
+        <div class="row">
+          <input class="small" type="number" inputmode="numeric" min="0" max="15" id="tt-m" placeholder="mm" aria-label="Minutes">
+          <span class="sep">:</span>
+          <input class="small" type="number" inputmode="numeric" min="0" max="59" id="tt-s" placeholder="ss" aria-label="Seconds">
+        </div>
+        <p class="hint">Any all-out run that took you 5 to 7 minutes, such as 1,500 m, a mile or 2 km.</p>
+      </div>
+    </div>
+
+    <button class="btn" type="button" id="go">Show my MAS <span aria-hidden="true">→</span></button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="mas-h">
+      <div class="kicker" id="mas-h">Your maximal aerobic speed</div>
+      <div class="big" id="big">0</div>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+    </section>
+
+    <section class="card soft" aria-labelledby="ses-h">
+      <h2 id="ses-h">Your <em>sessions</em></h2>
+      <table>
+        <thead><tr><th>Session</th><th>Each rep</th><th>Recovery</th></tr></thead>
+        <tbody id="ses"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">Distances are rounded to 5 m. Put cones out on a field or use the track markings. One MAS session a week is plenty alongside easy running.</p>
+    </section>
+
+    <section class="card soft" aria-labelledby="pace-h">
+      <h2 id="pace-h">Speed <em>ladder</em></h2>
+      <table>
+        <thead><tr><th>% of MAS</th><th>Speed</th><th>Pace per <span class="u-label">km</span></th><th>What it is</th></tr></thead>
+        <tbody id="ladder"></tbody>
+      </table>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Put these reps in your <em>week.</em></h2>
+        <p>AI Athlete reads every run, tells you how it went and plans your week to race day.</p>
+      </div>
+      <a class="btn" href="https://www.aiathlete.co.uk/">Get the web app <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="card soft">
+      <p><strong>Retest every 6 to 8 weeks.</strong> When your MAS goes up, every rep distance goes up with it.</p>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">How it works</h3>
+    <p>Your MAS is the average speed of an all-out run of about 5 to 7 minutes, which is roughly how long runners can hold the speed that gets them to VO₂ max. The 30-30 follows Billat's session. The 15-15 and long-rep percentages and set lengths are Box settings from common MAS practice.</p>
+    <ul>
+      <li>Berthon P et al. A 5-min running field test as a measurement of maximal aerobic velocity. <em>Eur J Appl Physiol</em> 1997;75:233–238.</li>
+      <li>Billat V, Koralsztein JP. Significance of the velocity at VO₂max and time to exhaustion at this velocity. <em>Sports Med</em> 1996;22:90–108.</li>
+      <li>Billat VL et al. Intermittent runs at the velocity associated with maximal oxygen uptake enables subjects to remain at maximal oxygen uptake for a longer time than intense but submaximal runs. <em>Eur J Appl Physiol</em> 2000;81:188–196.</li>
+    </ul>
+    <p style="margin-top:10px">These are estimates for training, not medical advice. If you have a heart condition or any doubt about your health, check with your doctor before a maximal test.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="../field-test/field.js"></script>
+<script src="mas.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.BoxField, M = window.BoxMAS;
+  var $ = function (id) { return document.getElementById(id); };
+  var test = '6';
+  var unit = localStorage.getItem('box-units') === 'mi' ? 'mi' : 'km';
+  var last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function setPressed(attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)); });
+  }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function speedTxt(ms) { return unit === 'mi' ? (ms * 3600 / F.MILE).toFixed(1) + ' mph' : (ms * 3.6).toFixed(1) + ' km/h'; }
+  function paceTxt(ms) { return F.fmtPace(1000 / ms, unit); }
+
+  document.querySelectorAll('[data-test]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      test = b.getAttribute('data-test');
+      setPressed('data-test', test);
+      $('in-fixed').hidden = test === 'tt';
+      $('in-tt').hidden = test !== 'tt';
+    });
+  });
+  document.querySelectorAll('[data-unit]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      unit = b.getAttribute('data-unit');
+      localStorage.setItem('box-units', unit);
+      setPressed('data-unit', unit);
+      if (last) render(last);
+    });
+  });
+  setPressed('data-unit', unit);
+
+  function readInput() {
+    var metres, seconds;
+    if (test === 'tt') { metres = num('tt-d'); seconds = num('tt-m') * 60 + num('tt-s'); }
+    else { metres = num('dist'); seconds = parseInt(test, 10) * 60; }
+    if (!metres) return { error: 'Enter the distance you covered.' };
+    if (!seconds) return { error: 'Enter your time.' };
+    var kmh = metres / seconds * 3.6;
+    if (kmh < 7 || kmh > 26) return { error: 'That distance and time look wrong together. Check them.' };
+    return { metres: metres, seconds: seconds };
+  }
+
+  function render(r) {
+    var res = M.fromRun(r.metres, r.seconds);
+    var mas = res.mas;
+    document.querySelectorAll('.u-label').forEach(function (el) { el.textContent = unit === 'mi' ? 'mile' : 'km'; });
+    var sp = speedTxt(mas).split(' ');
+    $('big').innerHTML = sp[0] + '<small>' + sp[1] + '</small>';
+    $('stats').innerHTML = stat('Pace', paceTxt(mas), 'per ' + (unit === 'mi' ? 'mile' : 'km')) +
+      stat('Metres per second', mas.toFixed(2), '') +
+      stat('Per 400 m lap', F.fmtTime(400 / mas), '');
+    $('flags').innerHTML = res.flags.map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    var tb = $('ses'); tb.innerHTML = '';
+    M.sessions(mas).forEach(function (s) {
+      var dist = s.metres[0] === s.metres[1] ? s.metres[0] + ' m' : s.metres[0] + '–' + s.metres[1] + ' m';
+      var rec = s.offMetres ? s.off + ' s jog, about ' + s.offMetres + ' m' : s.off + ' s rest';
+      if (s.off >= 60) rec = (s.off / 60) + ' min jog';
+      var on = s.on >= 60 ? (s.on / 60) + ' min' : s.on + ' s';
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + s.name + '</strong> · <span class="s">' + s.reps + '</span><br><span class="s">' + s.use + '</span></td>' +
+        '<td class="n">' + dist + '<br><span class="s">in ' + on + ' · ' + Math.round(s.pct[0] * 100) + (s.pct[1] !== s.pct[0] ? '–' + Math.round(s.pct[1] * 100) : '') + '%</span></td>' +
+        '<td>' + rec + '</td>';
+      tb.appendChild(tr);
+    });
+
+    var lb = $('ladder'); lb.innerHTML = '';
+    [[0.7, 'Steady aerobic running'], [0.85, 'Around threshold for many runners'], [0.9, 'Long MAS reps'], [1.0, 'MAS: 30-30s'], [1.1, '15-15s'], [1.2, 'Top end of 15-15s']].forEach(function (x) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + Math.round(x[0] * 100) + '%</strong></td><td class="n">' + speedTxt(mas * x[0]) + '</td><td class="n">' + paceTxt(mas * x[0]) + '</td><td><span class="s">' + x[1] + '</span></td>';
+      lb.appendChild(tr);
+    });
+    $('results').hidden = false;
+  }
+
+  $('go').addEventListener('click', function () {
+    var r = readInput(), err = $('err');
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true; last = r; render(r);
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

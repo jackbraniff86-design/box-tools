@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VO₂max Predictor · Box Nutrition &amp; Performance</title>
+<meta name="description" content="Estimate your VO₂ max four ways: from a race, a 12-minute run, your heart rate or a one-mile walk, and see how far they agree. From Box Nutrition & Performance.">
+<link rel="stylesheet" href="../css/box.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="../">Box®<span>( 013 ) VO₂max Predictor</span></a>
+  </div>
+
+  <header>
+    <div class="kicker">VO₂max predictor · Four methods</div>
+    <h1>Your engine, <em>estimated.</em></h1>
+    <p class="lede">VO₂ max is the most oxygen your body can use. Fill in whichever of the four methods you can. More methods give a better estimate, and you'll see how far they agree.</p>
+  </header>
+
+  <section class="card soft" aria-labelledby="you-h">
+    <h2 id="you-h">About <em>you</em></h2>
+    <div class="field">
+      <label for="age">Age</label>
+      <div class="row"><input type="number" inputmode="numeric" min="14" max="90" id="age" placeholder="40"><span class="unit">years</span></div>
+    </div>
+    <div class="field">
+      <span class="label">Sex</span>
+      <div class="choices" role="group" aria-label="Sex">
+        <button type="button" data-sex="m" aria-pressed="false">Male</button>
+        <button type="button" data-sex="f" aria-pressed="false">Female</button>
+      </div>
+      <p class="hint">Only the walk test uses this.</p>
+    </div>
+    <div class="field">
+      <label for="kg">Weight <span class="tag">OPTIONAL</span></label>
+      <div class="row"><input type="number" inputmode="decimal" min="30" max="200" step="0.1" id="kg" placeholder="70"><span class="unit">kg</span></div>
+      <p class="hint">Needed for the walk test, and to show your VO₂ max in litres a minute.</p>
+    </div>
+  </section>
+
+  <section class="card soft" aria-labelledby="m1-h">
+    <div class="kicker">Method 1 · Best for runners</div>
+    <h2 id="m1-h">A recent <em>race</em></h2>
+    <div class="field">
+      <label for="race-d">Race distance</label>
+      <select id="race-d">
+        <option value="">None</option>
+        <option value="1609.344">1 mile</option>
+        <option value="5000">5K</option>
+        <option value="10000">10K</option>
+        <option value="21097.5">Half marathon</option>
+        <option value="42195">Marathon</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="label">Finish time</span>
+      <div class="row">
+        <input class="small" type="number" inputmode="numeric" min="0" max="9" id="tr-h" placeholder="h" aria-label="Hours">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="tr-m" placeholder="mm" aria-label="Minutes">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="tr-s" placeholder="ss" aria-label="Seconds">
+      </div>
+      <p class="hint">Flat out, on a flat course, in the last 6 weeks.</p>
+    </div>
+  </section>
+
+  <section class="card soft" aria-labelledby="m2-h">
+    <div class="kicker">Method 2 · Best for anyone who can run hard</div>
+    <h2 id="m2-h">12-minute <em>run</em></h2>
+    <div class="field">
+      <label for="d12">Distance in 12 minutes</label>
+      <div class="row"><input type="number" inputmode="numeric" min="800" max="5000" id="d12" placeholder="2800"><span class="unit">metres</span></div>
+      <p class="hint">Cooper's test: as far as you can in 12 minutes on a track or flat route.</p>
+    </div>
+  </section>
+
+  <section class="card soft" aria-labelledby="m3-h">
+    <div class="kicker">Method 3 · No exercise needed</div>
+    <h2 id="m3-h">Heart <em>rate</em></h2>
+    <div class="field">
+      <label for="hrrest">Resting heart rate</label>
+      <div class="row"><input type="number" inputmode="numeric" min="30" max="110" id="hrrest" placeholder="55"><span class="unit">bpm</span></div>
+      <p class="hint">First thing in the morning, lying down, before coffee. Your watch's overnight figure works.</p>
+    </div>
+    <div class="field">
+      <label for="hrmax">Maximum heart rate <span class="tag">OPTIONAL</span></label>
+      <div class="row"><input type="number" inputmode="numeric" min="130" max="230" id="hrmax" placeholder="185"><span class="unit">bpm</span></div>
+      <p class="hint">The highest you've seen at the end of an all-out effort. Leave blank and we estimate it from your age, which is much less accurate.</p>
+    </div>
+  </section>
+
+  <section class="card soft" aria-labelledby="m4-h">
+    <div class="kicker">Method 4 · For walkers and beginners</div>
+    <h2 id="m4-h">One-mile <em>walk</em></h2>
+    <div class="field">
+      <span class="label">Time to walk 1 mile (1,609 m)</span>
+      <div class="row">
+        <input class="small" type="number" inputmode="numeric" min="8" max="30" id="w-m" placeholder="mm" aria-label="Minutes">
+        <span class="sep">:</span>
+        <input class="small" type="number" inputmode="numeric" min="0" max="59" id="w-s" placeholder="ss" aria-label="Seconds">
+      </div>
+      <p class="hint">Rockport test: walk as fast as you can, no running.</p>
+    </div>
+    <div class="field">
+      <label for="w-hr">Heart rate at the finish</label>
+      <div class="row"><input type="number" inputmode="numeric" min="60" max="220" id="w-hr" placeholder="140"><span class="unit">bpm</span></div>
+    </div>
+  </section>
+
+  <section class="card soft">
+    <button class="btn" type="button" id="go">Estimate my VO₂ max <span aria-hidden="true">→</span></button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card dark" aria-labelledby="v-h">
+      <div class="kicker" id="v-h">Your estimated VO₂ max</div>
+      <div class="big" id="big">0</div>
+      <div class="stats" id="stats"></div>
+      <div id="flags"></div>
+    </section>
+
+    <section class="card soft" aria-labelledby="by-h">
+      <h2 id="by-h">Method by <em>method</em></h2>
+      <table>
+        <thead><tr><th>Method</th><th>ml/kg/min</th><th>How much to trust it</th></tr></thead>
+        <tbody id="by"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">Every method here is an equation built on groups of people. Your own number can sit well above or below it. Only a lab test with gas analysis measures VO₂ max directly.</p>
+    </section>
+
+    <section class="card soft" id="next" hidden>
+      <p><strong>Got a race time?</strong> <a id="next-a" href="../field-test/">Field Test</a> turns the same score into five training paces and race predictions.</p>
+    </section>
+
+    <section class="card cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Grow the <em>engine.</em></h2>
+        <p>AI Athlete reads every run, tells you how it went and plans your week to race day.</p>
+      </div>
+      <a class="btn" href="https://www.aiathlete.co.uk/">Get the web app <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+
+  <section class="card soft sources" aria-labelledby="src-h">
+    <h3 id="src-h">How it works</h3>
+    <p>Each method uses its published equation. The race method uses the Daniels and Gilbert equations, the same as Field Test; it measures running fitness, which includes how efficiently you run. The overall estimate weights the race and 12-minute methods double, as they come from how you actually perform: that weighting is a Box setting.</p>
+    <ul>
+      <li>Daniels J, Gilbert J. <em>Oxygen Power: Performance Tables for Distance Runners</em>, 1979.</li>
+      <li>Cooper KH. A means of assessing maximal oxygen intake. <em>JAMA</em> 1968;203:201–204.</li>
+      <li>Uth N, Sørensen H, Overgaard K, Pedersen PK. Estimation of VO₂max from the ratio between HRmax and HRrest. <em>Eur J Appl Physiol</em> 2004;91:111–115.</li>
+      <li>Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. <em>J Am Coll Cardiol</em> 2001;37:153–156.</li>
+      <li>Kline GM et al. Estimation of VO₂max from a one-mile track walk, gender, age, and body weight. <em>Med Sci Sports Exerc</em> 1987;19:253–259.</li>
+    </ul>
+    <p style="margin-top:10px">These are estimates for training, not medical advice. If you have a heart condition or any doubt about your health, check with your doctor before a maximal test.</p>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Box Nutrition &amp; Performance</strong></p><p>Built from 1,000+ lab tests</p><a href="../">All tools ↗</a>
+  </footer>
+</div>
+
+<script src="../field-test/field.js"></script>
+<script src="vo2.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.BoxField, V = window.BoxVO2;
+  var $ = function (id) { return document.getElementById(id); };
+  var sex = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function stat(k, v, s) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+
+  document.querySelectorAll('[data-sex]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sex = b.getAttribute('data-sex');
+      document.querySelectorAll('[data-sex]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+
+  function collect() {
+    var list = [], notes = [];
+    var age = num('age'), kg = num('kg');
+
+    var rd = parseFloat($('race-d').value), rt = num('tr-h') * 60 + num('tr-m') + num('tr-s') / 60;
+    if (rd && rt) {
+      var kmh = rd / rt * 60 / 1000;
+      if (kmh < 5 || kmh > 26) return { error: 'Your race time looks wrong for that distance.' };
+      list.push({ name: 'Race', value: F.vdot(rd, rt), weight: 2, trust: 'Good for runners. Lower if the course was hilly or hot.', race: { d: rd, t: rt } });
+    } else if (rd || rt) return { error: 'For the race method, pick a distance and enter your time.' };
+
+    var d12 = num('d12');
+    if (d12) {
+      if (d12 < 800 || d12 > 5000) return { error: '12-minute distance should be between 800 and 5,000 metres.' };
+      list.push({ name: '12-minute run', value: V.cooper(d12), weight: 2, trust: 'Good if you paced it well and ran flat out.' });
+    }
+
+    var hrRest = num('hrrest');
+    if (hrRest) {
+      if (hrRest < 30 || hrRest > 110) return { error: 'Resting heart rate should be between 30 and 110 bpm.' };
+      var hrMax = num('hrmax'), est = false;
+      if (!hrMax) {
+        if (!age) return { error: 'Enter your age, or your maximum heart rate, for the heart rate method.' };
+        hrMax = Math.round(V.hrMaxFromAge(age)); est = true;
+      }
+      list.push({ name: 'Heart rate', value: V.hrRatio(hrMax, hrRest), weight: 1,
+        trust: est ? 'Rough. Max heart rate guessed from age (' + hrMax + ' bpm) can be 10+ bpm out.' : 'Rough, but better with a real max heart rate.' });
+    }
+
+    var wt = num('w-m') + num('w-s') / 60, whr = num('w-hr');
+    if (wt || whr) {
+      if (!wt || !whr) return { error: 'For the walk test, enter both your time and finish heart rate.' };
+      if (!age || !kg || !sex) return { error: 'The walk test needs your age, sex and weight.' };
+      if (wt < 8 || wt > 30) return { error: 'Walk time should be between 8 and 30 minutes.' };
+      list.push({ name: 'One-mile walk', value: V.rockport(kg, age, sex === 'm', wt, whr), weight: 1, trust: 'Built for walkers. Fit runners will read low.' });
+    }
+
+    if (!list.length) return { error: 'Fill in at least one method.' };
+    return { list: list, kg: kg };
+  }
+
+  function render(r) {
+    var c = V.combine(r.list);
+    $('big').innerHTML = c.best.toFixed(1) + '<small>ml/kg/min</small>';
+    var s = '';
+    if (r.list.length > 1) s += stat('Range', c.lo.toFixed(0) + '–' + c.hi.toFixed(0), 'across ' + r.list.length + ' methods');
+    if (r.kg) s += stat('In litres', V.litres(c.best, r.kg).toFixed(2), 'litres of oxygen a minute');
+    s += stat('Methods used', r.list.length, 'of 4');
+    $('stats').innerHTML = s;
+
+    var flags = [];
+    if (r.list.length === 1) flags.push('One method only. Add another to see whether they agree.');
+    if (r.list.length > 1 && c.spread > 8) flags.push('Your methods disagree by ' + c.spread.toFixed(0) + ' points. Trust the race and 12-minute run over heart rate and walking, as they come from how you actually perform.');
+    $('flags').innerHTML = flags.map(function (f) { return '<div class="flag">' + f + '</div>'; }).join('');
+
+    var tb = $('by'); tb.innerHTML = '';
+    r.list.forEach(function (e) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + e.name + '</strong></td><td class="n">' + e.value.toFixed(1) + '</td><td><span class="s">' + e.trust + '</span></td>';
+      tb.appendChild(tr);
+    });
+    var race = r.list.filter(function (e) { return e.race; })[0];
+    $('next').hidden = !race;
+    $('results').hidden = false;
+  }
+
+  $('go').addEventListener('click', function () {
+    var r = collect(), err = $('err');
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true; render(r);
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
